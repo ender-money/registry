@@ -12,6 +12,13 @@ if (process.argv.includes('--dapps')) {
     if (note) console.warn(`? ${note}`);
   }
 } else if (!process.argv.includes('--files')) faults.push(...(await chainFaults(registry)));
+// Two real tokens can have one symbol, and so can a false one: look at both.
+const first = new Map<string, string>();
+for (const { id, chainId, symbol } of registry.tokens) {
+  const key = `${chainId} ${symbol.toLowerCase()}`;
+  if (first.has(key)) console.warn(`? data/tokens/${id}.json and data/tokens/${first.get(key)}.json are both "${symbol}"`);
+  else first.set(key, id);
+}
 for (const fault of faults) console.error(`✗ data/${fault}`);
 if (faults.length) process.exit(1);
 console.log(`✓ ${registry.tokens.length} tokens, ${registry.groups.length} groups, ${registry.networks.length} networks, ${registry.dapps.length} dapps`);

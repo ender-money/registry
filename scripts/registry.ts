@@ -11,7 +11,7 @@ export type Category = 'swap' | 'lend' | 'stake' | 'earn' | 'bridge' | 'trade' |
 export type Network = { id: string; chainId: number; name: string; shortName: string; explorer: string; testnet?: true; description: string; website: string; rpc: string[]; icon: string };
 export type Group = { id: string; name: string; symbol: string; description: string; website: string; about: string; icon: string };
 export type Token = {
-  /** Its network and its file, e.g. `arbitrum/usdc.e`. */
+  /** Its network and its file, e.g. `arbitrum/0xaf88…` or `arbitrum/native`. */
   id: string;
   chainId: number;
   /** Lower case. `null`: the network's own currency. */
@@ -84,7 +84,6 @@ const GROUP: Record<string, Rule> = {
   about: { need: true, ...text(400) },
 };
 const TOKEN: Record<string, Rule> = {
-  address: { ok: (v) => typeof v === 'string' && /^0x[0-9a-f]{40}$/.test(v), is: "the contract's address, in lower case" },
   symbol: { need: true, ...text(12) },
   name: { need: true, ...text(64) },
   decimals: { need: true, ok: (v) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 36, is: 'a whole number from 0 to 36' },
@@ -160,11 +159,11 @@ export const read = (root: string): { registry: Registry; faults: string[] } => 
     return path;
   };
   /** The entries of a folder: one JSON file each, with the ID as its name. */
-  const entries = (dir: string, rules: Record<string, Rule>, needsIcon: boolean, name = ID) =>
+  const entries = (dir: string, rules: Record<string, Rule>, needsIcon: boolean, name = ID, nameIs = 'lower case letters and numbers, with single hyphens,') =>
     list(dir).filter((f) => !f.endsWith('.svg')).flatMap((file) => {
       const path = `${dir}/${file}`;
       if (!new RegExp(`^${name}\\.json$`).test(file)) {
-        faults.push(`${path}: the name must be lower case letters and numbers, with single hyphens, and .json`);
+        faults.push(`${path}: the name must be ${nameIs} and .json`);
         return [];
       }
       const id = basename(file, '.json');
@@ -200,20 +199,15 @@ export const read = (root: string): { registry: Registry; faults: string[] } => 
       faults.push(`tokens/${id}: there is no good networks/${id}.json`);
       continue;
     }
-    const oneToken = once('address');
-    // A symbol can have a dot: usdc.e.json.
-    for (const { path, id: file, o, icon } of entries(`tokens/${id}`, TOKEN, false, '[a-z0-9]+(?:[.-][a-z0-9]+)*')) {
-      const t = o as Omit<Token, 'id' | 'chainId' | 'icon'>;
-      const symbol = t.symbol.toLowerCase();
-      // So a second "USDC" on a network cannot be there without a name that shows it.
-      if (file !== symbol && !file.startsWith(`${symbol}-`)) faults.push(`${path}: the name must be the symbol in lower case (${symbol}.json), or that and a hyphen and a word if the network has two`);
-      if ((t.kind === 'native') !== (t.address === undefined)) faults.push(`${path}: a token needs "address", and only the kind "native" has none`);
-      oneToken(t.address ?? 'of its own currency', path);
+    // The address is the name: two tokens can have one symbol, and never one address.
+    for (const { path, id: file, o, icon } of entries(`tokens/${id}`, TOKEN, false, '(?:native|0x[0-9a-f]{40})', "the contract's address in lower case, or \"native\",")) {
+      const t = o as Omit<Token, 'id' | 'chainId' | 'address' | 'icon'>;
+      if ((t.kind === 'native') !== (file === 'native')) faults.push(`${path}: only native.json has the kind "native"`);
       if ((t.kind === 'issued' || t.kind === 'bridged') !== (t.by !== undefined)) faults.push(`${path}: an issued or a bridged token needs "by", and no other token has it`);
       if (t.group && !existsSync(join(root, `groups/${t.group}.json`))) faults.push(`${path}: there is no group "${t.group}"`);
       if (t.group && network.testnet) faults.push(`${path}: a test token has no value, so it cannot be in a group`);
       if (t.onchainSymbol === t.symbol) faults.push(`${path}: "onchainSymbol" is only for a symbol that differs from the contract's`);
-      tokens.push({ id: `${id}/${file}`, chainId: network.chainId, ...t, address: t.address ?? null, ...(icon && { icon }) });
+      tokens.push({ id: `${id}/${file}`, chainId: network.chainId, address: file === 'native' ? null : file, ...t, ...(icon && { icon }) });
     }
   }
   tokens.sort((a, b) => a.chainId - b.chainId || (a.address ?? '').localeCompare(b.address ?? ''));
@@ -228,7 +222,7 @@ export const read = (root: string): { registry: Registry; faults: string[] } => 
   });
 
   for (const g of groups) if (tokens.filter((t) => t.group === g.id).length < 2) faults.push(`groups/${g.id}.json: a group needs two tokens or more`);
-  for (const n of networks) if (!tokens.some((t) => t.chainId === n.chainId && !t.address)) faults.push(`networks/${n.id}.json: no token in tokens/${n.id} has the kind "native"`);
+  for (const n of networks) if (!tokens.some((t) => t.chainId === n.chainId && !t.address)) faults.push(`networks/${n.id}.json: there is no tokens/${n.id}/native.json`);
   for (const dir of ['networks', 'groups', 'dapps', ...list('tokens').map((n) => `tokens/${n}`)]) for (const f of list(dir)) if (f.endsWith('.svg') && !seen.has(`${dir}/${f}`)) faults.push(`${dir}/${f}: no file uses this icon`);
   return { registry: { networks, groups, tokens, dapps }, faults };
 };

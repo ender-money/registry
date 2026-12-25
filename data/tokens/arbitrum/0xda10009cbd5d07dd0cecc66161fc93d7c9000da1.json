@@ -1,9 +1,8 @@
 {
-  "address": "0x8f3cf7ad23cd3cadbd9735aff958023239c6a063",
   "symbol": "DAI",
   "name": "Dai Stablecoin",
   "decimals": 18,
   "kind": "bridged",
-  "by": "Polygon's bridge",
+  "by": "Arbitrum's bridge",
   "group": "dai"
 }

@@ -9,8 +9,8 @@ The files here are the source. The Ender wallet carries a copy of one version, s
 ```text
 data/                      everything that you can add to or change
   networks/<id>.json       a network: ethereum, bnb, polygon, arbitrum, sepolia
-  tokens/<network>/<symbol>.json
-                           a token on that network, such as tokens/arbitrum/usdc.e.json
+  tokens/<network>/<contract>.json
+                           a token on that network; native.json is its own currency
   groups/<id>.json         tokens that are versions of one asset
   dapps/<id>.json          a dapp
 scripts/, test/            the checks and the build
@@ -20,11 +20,10 @@ An icon is beside its file, with the same name and `.svg`. Networks, groups and 
 
 ### Token
 
-The file's name is the symbol in lower case. If a network has two real tokens with one symbol, the second adds a hyphen and a word (`usdc-other.json`), so a reviewer sees it. An address can be on a network once.
+The file's name is the contract's address in lower case, because two contracts on a network can have the same name and symbol. The checks say when two do, so that a reviewer looks at both.
 
 | Field | | |
 |---|---|---|
-| `address` | required, except for `native` | The contract, in lower case |
 | `symbol`, `name` | required | What people read |
 | `decimals` | required | As the contract says |
 | `kind` | required | `native`: the network's own currency. `wrapped`: that currency as a token, made and undone by the contract itself. `issued`: made on this network by its issuer. `bridged`: stands for a token of another network |

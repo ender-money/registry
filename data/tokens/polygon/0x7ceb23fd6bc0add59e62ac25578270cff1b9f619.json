@@ -1,8 +1,8 @@
 {
-  "address": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
   "symbol": "WETH",
   "name": "Wrapped Ether",
   "decimals": 18,
-  "kind": "wrapped",
+  "kind": "bridged",
+  "by": "Polygon's bridge",
   "group": "ether"
 }
