@@ -1,8 +1,0 @@
-{
-  "symbol": "USDT",
-  "name": "Tether USD",
-  "decimals": 6,
-  "kind": "issued",
-  "by": "Tether",
-  "group": "tether"
-}

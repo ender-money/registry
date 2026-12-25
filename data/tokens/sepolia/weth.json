@@ -1,0 +1,7 @@
+{
+  "address": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+  "symbol": "WETH",
+  "name": "Wrapped Ether",
+  "decimals": 18,
+  "kind": "wrapped"
+}

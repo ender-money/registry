@@ -1,0 +1,12 @@
+{
+  "name": "Lido",
+  "category": "stake",
+  "description": "Stake any amount of ETH and get stETH, a token that earns the staking rewards.",
+  "url": "https://stake.lido.fi",
+  "domains": [
+    "stake.lido.fi"
+  ],
+  "networks": [
+    "ethereum"
+  ]
+}

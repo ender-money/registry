@@ -1,7 +1,0 @@
-{
-  "symbol": "WBNB",
-  "name": "Wrapped BNB",
-  "decimals": 18,
-  "kind": "wrapped",
-  "group": "bnb"
-}

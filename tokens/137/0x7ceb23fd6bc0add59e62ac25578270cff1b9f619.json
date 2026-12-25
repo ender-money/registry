@@ -1,8 +1,0 @@
-{
-  "symbol": "WETH",
-  "name": "Wrapped Ether",
-  "decimals": 18,
-  "kind": "bridged",
-  "by": "Polygon's bridge",
-  "group": "ether"
-}

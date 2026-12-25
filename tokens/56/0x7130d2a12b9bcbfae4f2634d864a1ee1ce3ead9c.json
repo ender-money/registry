@@ -1,8 +1,0 @@
-{
-  "symbol": "BTCB",
-  "name": "BTCB Token",
-  "decimals": 18,
-  "kind": "bridged",
-  "by": "Binance",
-  "group": "bitcoin"
-}

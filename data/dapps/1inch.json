@@ -1,0 +1,19 @@
+{
+  "name": "1inch",
+  "category": "swap",
+  "description": "Compares many exchanges and splits a swap between them for a better price.",
+  "url": "https://1inch.com",
+  "domains": [
+    "1inch.com"
+  ],
+  "oldDomains": [
+    "app.1inch.io",
+    "app.1inch.com"
+  ],
+  "networks": [
+    "ethereum",
+    "bnb",
+    "polygon",
+    "arbitrum"
+  ]
+}

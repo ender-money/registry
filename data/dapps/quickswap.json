@@ -1,0 +1,12 @@
+{
+  "name": "QuickSwap",
+  "category": "swap",
+  "description": "An exchange on Polygon. Swap tokens, or fund a pool and earn a part of its fees.",
+  "url": "https://dapp.quickswap.exchange",
+  "domains": [
+    "dapp.quickswap.exchange"
+  ],
+  "networks": [
+    "polygon"
+  ]
+}

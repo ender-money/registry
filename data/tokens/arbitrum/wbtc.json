@@ -1,0 +1,9 @@
+{
+  "address": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
+  "symbol": "WBTC",
+  "name": "Wrapped BTC",
+  "decimals": 8,
+  "kind": "bridged",
+  "by": "Arbitrum's bridge",
+  "group": "bitcoin"
+}

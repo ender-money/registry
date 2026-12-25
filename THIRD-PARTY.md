@@ -1,6 +1,6 @@
 # Third-party files
 
-The icons (`networks/*.svg`, `groups/*.svg` and `tokens/**/*.svg`) come from [web3icons](https://github.com/0xa3k5/web3icons), at commit `a894e5907b2ecb96802ccf743e439ac8806e7e86`, with this licence:
+The icons (`data/**/*.svg`), except those below, come from [web3icons](https://github.com/0xa3k5/web3icons), at commit `a894e5907b2ecb96802ccf743e439ac8806e7e86`, with this licence:
 
 ```text
 MIT License
@@ -26,4 +26,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-The licence covers the drawings. The logos are trademarks of their owners. To have yours changed or removed, open an issue.
+The icons of Morpho, Jumper and Spark (`data/dapps/`) are drawn from the icons of their own websites, and no licence is given for them here.
+
+The licence covers the drawings from web3icons. The logos are trademarks of their owners. To have yours changed or removed, open an issue.

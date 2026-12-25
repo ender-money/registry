@@ -1,8 +1,0 @@
-{
-  "symbol": "ETH",
-  "name": "Ethereum Token",
-  "decimals": 18,
-  "kind": "bridged",
-  "by": "Binance",
-  "group": "ether"
-}

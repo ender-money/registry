@@ -1,0 +1,10 @@
+{
+  "address": "0xff970a61a04b1ca14834a43f5de4533ebddb5cc8",
+  "symbol": "USDC.e",
+  "name": "USD Coin (bridged)",
+  "decimals": 6,
+  "kind": "bridged",
+  "by": "Arbitrum's bridge",
+  "group": "usd-coin",
+  "onchainSymbol": "USDC"
+}

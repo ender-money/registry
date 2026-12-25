@@ -1,0 +1,15 @@
+{
+  "name": "Aave",
+  "category": "lend",
+  "description": "Lend tokens and earn interest, or borrow against the tokens you put in.",
+  "url": "https://app.aave.com",
+  "domains": [
+    "app.aave.com"
+  ],
+  "networks": [
+    "ethereum",
+    "bnb",
+    "polygon",
+    "arbitrum"
+  ]
+}

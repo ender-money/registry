@@ -1,7 +1,0 @@
-{
-  "symbol": "WPOL",
-  "name": "Wrapped POL",
-  "decimals": 18,
-  "kind": "wrapped",
-  "group": "pol"
-}

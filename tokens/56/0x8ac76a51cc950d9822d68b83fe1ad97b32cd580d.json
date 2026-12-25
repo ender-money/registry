@@ -1,8 +1,0 @@
-{
-  "symbol": "USDC",
-  "name": "USD Coin",
-  "decimals": 18,
-  "kind": "bridged",
-  "by": "Binance",
-  "group": "usd-coin"
-}

@@ -1,9 +1,0 @@
-{
-  "symbol": "USDT0",
-  "name": "USDT0",
-  "decimals": 6,
-  "kind": "bridged",
-  "by": "USDT0",
-  "group": "tether",
-  "onchainSymbol": "USD₮0"
-}

@@ -2,14 +2,17 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 /**
- * Reads the registry's files and says what is wrong with them. The wallet shows an icon and a group
- * only for what is here, so a wrong file can make a false token look real.
+ * Reads `data/` and says what is wrong with it. The wallet shows an icon, a group and a name only for
+ * what is here, so a wrong file can make a false token or a false site look real.
  */
 
 export type Kind = 'native' | 'wrapped' | 'issued' | 'bridged';
-export type Network = { chainId: number; name: string; shortName: string; explorer: string; testnet?: true; description: string; website: string; rpc: string[]; icon: string };
+export type Category = 'swap' | 'lend' | 'stake' | 'earn' | 'bridge' | 'trade' | 'tools';
+export type Network = { id: string; chainId: number; name: string; shortName: string; explorer: string; testnet?: true; description: string; website: string; rpc: string[]; icon: string };
 export type Group = { id: string; name: string; symbol: string; description: string; website: string; about: string; icon: string };
 export type Token = {
+  /** Its network and its file, e.g. `arbitrum/usdc.e`. */
+  id: string;
   chainId: number;
   /** Lower case. `null`: the network's own currency. */
   address: string | null;
@@ -25,7 +28,22 @@ export type Token = {
   /** Its own icon. A token with none has its group's. */
   icon?: string;
 };
-export type Registry = { networks: Network[]; groups: Group[]; tokens: Token[] };
+export type Dapp = {
+  /** Stays the same when the name or the domain changes. */
+  id: string;
+  name: string;
+  category: Category;
+  description: string;
+  /** The page that opens the dapp. */
+  url: string;
+  /** Each full host that it runs on now. */
+  domains: string[];
+  /** Hosts that it left. Never trust one: its next owner can be anyone. */
+  oldDomains?: string[];
+  chainIds: number[];
+  icon: string;
+};
+export type Registry = { networks: Network[]; groups: Group[]; tokens: Token[]; dapps: Dapp[] };
 
 type Rule = { need?: true; ok: (v: unknown) => boolean; is: string };
 // Control, zero-width, filler and direction characters: a name with them can show as another token's.
@@ -41,15 +59,22 @@ const isUrl = (v: unknown): boolean => {
 };
 const url = { ok: isUrl, is: 'an https address' };
 const KINDS: Kind[] = ['native', 'wrapped', 'issued', 'bridged'];
+const CATEGORIES: Category[] = ['swap', 'lend', 'stake', 'earn', 'bridge', 'trade', 'tools'];
+const ID = '[a-z0-9]+(?:-[a-z0-9]+)*';
+const isId = (v: unknown): boolean => typeof v === 'string' && new RegExp(`^${ID}$`).test(v);
+// A full host: no "*", no port, and no "xn--", which can look like another name.
+const isHost = (v: unknown): boolean => typeof v === 'string' && v.length <= 253 && /^(?:[a-z0-9]+(?:-[a-z0-9]+)*\.)+[a-z]{2,}$/.test(v);
+const listOf = (ok: (v: unknown) => boolean, is: string) => ({ ok: (v: unknown) => Array.isArray(v) && v.length > 0 && v.every(ok) && new Set(v).size === v.length, is: `a list of ${is}, each once` });
 
 const NETWORK: Record<string, Rule> = {
+  chainId: { need: true, ok: (v) => Number.isSafeInteger(v) && (v as number) > 0, is: 'the chain ID' },
   name: { need: true, ...text(40) },
   shortName: { need: true, ...text(20) },
   explorer: { need: true, ...url },
   testnet: { ok: (v) => v === true, is: 'true, or not there' },
   description: { need: true, ...text(280) },
   website: { need: true, ...url },
-  rpc: { need: true, ok: (v) => Array.isArray(v) && v.length > 0 && v.every(isUrl), is: 'a list of https addresses' },
+  rpc: { need: true, ...listOf(isUrl, 'https addresses') },
 };
 const GROUP: Record<string, Rule> = {
   name: { need: true, ...text(40) },
@@ -59,15 +84,25 @@ const GROUP: Record<string, Rule> = {
   about: { need: true, ...text(400) },
 };
 const TOKEN: Record<string, Rule> = {
+  address: { ok: (v) => typeof v === 'string' && /^0x[0-9a-f]{40}$/.test(v), is: "the contract's address, in lower case" },
   symbol: { need: true, ...text(12) },
   name: { need: true, ...text(64) },
   decimals: { need: true, ok: (v) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 36, is: 'a whole number from 0 to 36' },
   kind: { need: true, ok: (v) => KINDS.includes(v as Kind), is: `one of ${KINDS.join(', ')}` },
   by: text(40),
-  group: { ok: (v) => typeof v === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(v), is: 'the ID of a group' },
+  group: { ok: isId, is: 'the ID of a group' },
   description: text(280),
   website: url,
   onchainSymbol: text(32),
+};
+const DAPP: Record<string, Rule> = {
+  name: { need: true, ...text(40) },
+  category: { need: true, ok: (v) => CATEGORIES.includes(v as Category), is: `one of ${CATEGORIES.join(', ')}` },
+  description: { need: true, ...text(280) },
+  url: { need: true, ...url },
+  domains: { need: true, ...listOf(isHost, 'full hosts, in lower case') },
+  oldDomains: listOf(isHost, 'full hosts, in lower case'),
+  networks: { need: true, ...listOf(isId, 'networks') },
 };
 
 /** An icon is a drawing only: no script, no link, no text, no file from elsewhere. */
@@ -94,6 +129,7 @@ export const iconFaults = (svg: string): string[] => {
   return [...new Set(faults)];
 };
 
+/** `root` is the `data` folder. Every path that this gives is from there. */
 export const read = (root: string): { registry: Registry; faults: string[] } => {
   const faults: string[] = [];
   const list = (dir: string): string[] => (existsSync(join(root, dir)) ? readdirSync(join(root, dir)).sort() : []);
@@ -123,65 +159,76 @@ export const read = (root: string): { registry: Registry; faults: string[] } => 
     for (const fault of iconFaults(readFileSync(join(root, path), 'utf8'))) faults.push(`${path}: ${fault}`);
     return path;
   };
-
-  const networks: Network[] = [];
-  for (const file of list('networks').filter((f) => !f.endsWith('.svg'))) {
-    const path = `networks/${file}`;
-    if (!/^[1-9]\d*\.json$/.test(file)) {
-      faults.push(`${path}: the name must be the chain ID and .json`);
-      continue;
-    }
-    const id = basename(file, '.json');
-    const own = icon(`networks/${id}.svg`);
-    if (!own) faults.push(`${path}: the network has no icon (networks/${id}.svg)`);
-    const o = fields(path, NETWORK);
-    if (o) networks.push({ chainId: Number(id), ...o, icon: own ?? '' } as Network);
-  }
-  networks.sort((a, b) => a.chainId - b.chainId);
-
-  const groups: Group[] = [];
-  for (const file of list('groups').filter((f) => !f.endsWith('.svg'))) {
-    const path = `groups/${file}`;
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*\.json$/.test(file)) {
-      faults.push(`${path}: the name must be lower case letters, numbers and hyphens, and .json`);
-      continue;
-    }
-    const id = basename(file, '.json');
-    const own = icon(`groups/${id}.svg`);
-    if (!own) faults.push(`${path}: the group has no icon (groups/${id}.svg)`);
-    const o = fields(path, GROUP);
-    if (o) groups.push({ id, ...o, icon: own ?? '' } as Group);
-  }
-
-  const tokens: Token[] = [];
-  for (const chain of list('tokens')) {
-    if (!existsSync(join(root, `networks/${chain}.json`))) {
-      faults.push(`tokens/${chain}: there is no networks/${chain}.json`);
-      continue;
-    }
-    const testnet = networks.find((n) => String(n.chainId) === chain)?.testnet;
-    for (const file of list(`tokens/${chain}`).filter((f) => !f.endsWith('.svg'))) {
-      const path = `tokens/${chain}/${file}`;
-      if (!/^(native|0x[0-9a-f]{40})\.json$/.test(file)) {
-        faults.push(`${path}: the name must be the contract's address in lower case, or "native", and .json`);
-        continue;
+  /** The entries of a folder: one JSON file each, with the ID as its name. */
+  const entries = (dir: string, rules: Record<string, Rule>, needsIcon: boolean, name = ID) =>
+    list(dir).filter((f) => !f.endsWith('.svg')).flatMap((file) => {
+      const path = `${dir}/${file}`;
+      if (!new RegExp(`^${name}\\.json$`).test(file)) {
+        faults.push(`${path}: the name must be lower case letters and numbers, with single hyphens, and .json`);
+        return [];
       }
       const id = basename(file, '.json');
-      const own = icon(`tokens/${chain}/${id}.svg`);
-      const o = fields(path, TOKEN) as Omit<Token, 'chainId' | 'address' | 'icon'> | null;
-      if (!o) continue;
-      if ((o.kind === 'native') !== (id === 'native')) faults.push(`${path}: only native.json has the kind "native"`);
-      if ((o.kind === 'issued' || o.kind === 'bridged') !== (o.by !== undefined)) faults.push(`${path}: an issued or a bridged token needs "by", and no other token has it`);
-      if (o.group && !existsSync(join(root, `groups/${o.group}.json`))) faults.push(`${path}: there is no group "${o.group}"`);
-      if (o.group && testnet) faults.push(`${path}: a test token has no value, so it cannot be in a group`);
-      if (o.onchainSymbol === o.symbol) faults.push(`${path}: "onchainSymbol" is only for a symbol that differs from the contract's`);
-      tokens.push({ chainId: Number(chain), address: id === 'native' ? null : id, ...o, ...(own && { icon: own }) });
+      const own = icon(`${dir}/${id}.svg`);
+      if (needsIcon && !own) faults.push(`${path}: there is no icon (${dir}/${id}.svg)`);
+      const o = fields(path, rules);
+      return o ? [{ path, id, o, icon: own }] : [];
+    });
+  /** Says so when two files claim the same thing. */
+  const once = (what: string) => {
+    const owner = new Map<string, string>();
+    return (key: string | number, path: string) => {
+      const first = owner.get(String(key));
+      if (first) faults.push(`${path}: ${first} has the ${what} ${key} too`);
+      else owner.set(String(key), path);
+    };
+  };
+
+  const oneChain = once('chain ID');
+  const networks = entries('networks', NETWORK, true).map(({ path, id, o, icon }) => {
+    oneChain(o.chainId as number, path);
+    return { id, ...o, icon: icon ?? '' } as Network;
+  });
+  networks.sort((a, b) => a.chainId - b.chainId);
+  const networkOf = new Map(networks.map((n) => [n.id, n]));
+
+  const groups = entries('groups', GROUP, true).map(({ id, o, icon }) => ({ id, ...o, icon: icon ?? '' }) as Group);
+
+  const tokens: Token[] = [];
+  for (const id of list('tokens')) {
+    const network = networkOf.get(id);
+    if (!network) {
+      faults.push(`tokens/${id}: there is no good networks/${id}.json`);
+      continue;
+    }
+    const oneToken = once('address');
+    // A symbol can have a dot: usdc.e.json.
+    for (const { path, id: file, o, icon } of entries(`tokens/${id}`, TOKEN, false, '[a-z0-9]+(?:[.-][a-z0-9]+)*')) {
+      const t = o as Omit<Token, 'id' | 'chainId' | 'icon'>;
+      const symbol = t.symbol.toLowerCase();
+      // So a second "USDC" on a network cannot be there without a name that shows it.
+      if (file !== symbol && !file.startsWith(`${symbol}-`)) faults.push(`${path}: the name must be the symbol in lower case (${symbol}.json), or that and a hyphen and a word if the network has two`);
+      if ((t.kind === 'native') !== (t.address === undefined)) faults.push(`${path}: a token needs "address", and only the kind "native" has none`);
+      oneToken(t.address ?? 'of its own currency', path);
+      if ((t.kind === 'issued' || t.kind === 'bridged') !== (t.by !== undefined)) faults.push(`${path}: an issued or a bridged token needs "by", and no other token has it`);
+      if (t.group && !existsSync(join(root, `groups/${t.group}.json`))) faults.push(`${path}: there is no group "${t.group}"`);
+      if (t.group && network.testnet) faults.push(`${path}: a test token has no value, so it cannot be in a group`);
+      if (t.onchainSymbol === t.symbol) faults.push(`${path}: "onchainSymbol" is only for a symbol that differs from the contract's`);
+      tokens.push({ id: `${id}/${file}`, chainId: network.chainId, ...t, address: t.address ?? null, ...(icon && { icon }) });
     }
   }
   tokens.sort((a, b) => a.chainId - b.chainId || (a.address ?? '').localeCompare(b.address ?? ''));
 
+  const oneDapp = once('domain');
+  const dapps = entries('dapps', DAPP, true).map(({ path, id, o, icon }) => {
+    const { networks: on, ...d } = o as Omit<Dapp, 'id' | 'chainIds' | 'icon'> & { networks: string[] };
+    if (!d.domains.includes(new URL(d.url).host)) faults.push(`${path}: "domains" must have the host of "url"`);
+    for (const domain of [...d.domains, ...(d.oldDomains ?? [])]) oneDapp(domain, path);
+    for (const n of on) if (!networkOf.has(n)) faults.push(`${path}: there is no network "${n}"`);
+    return { id, ...d, chainIds: on.flatMap((n) => networkOf.get(n)?.chainId ?? []), icon: icon ?? '' } as Dapp;
+  });
+
   for (const g of groups) if (tokens.filter((t) => t.group === g.id).length < 2) faults.push(`groups/${g.id}.json: a group needs two tokens or more`);
-  for (const n of networks) if (!tokens.some((t) => t.chainId === n.chainId && !t.address)) faults.push(`networks/${n.chainId}.json: there is no tokens/${n.chainId}/native.json`);
-  for (const dir of ['networks', 'groups', ...list('tokens').map((c) => `tokens/${c}`)]) for (const f of list(dir)) if (f.endsWith('.svg') && !seen.has(`${dir}/${f}`)) faults.push(`${dir}/${f}: no file uses this icon`);
-  return { registry: { networks, groups, tokens }, faults };
+  for (const n of networks) if (!tokens.some((t) => t.chainId === n.chainId && !t.address)) faults.push(`networks/${n.id}.json: no token in tokens/${n.id} has the kind "native"`);
+  for (const dir of ['networks', 'groups', 'dapps', ...list('tokens').map((n) => `tokens/${n}`)]) for (const f of list(dir)) if (f.endsWith('.svg') && !seen.has(`${dir}/${f}`)) faults.push(`${dir}/${f}: no file uses this icon`);
+  return { registry: { networks, groups, tokens, dapps }, faults };
 };

@@ -1,0 +1,12 @@
+{
+  "name": "ENS",
+  "category": "tools",
+  "description": "Names such as alice.eth that stand for an address.",
+  "url": "https://app.ens.domains",
+  "domains": [
+    "app.ens.domains"
+  ],
+  "networks": [
+    "ethereum"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "address": "0xda10009cbd5d07dd0cecc66161fc93d7c9000da1",
+  "symbol": "DAI",
+  "name": "Dai Stablecoin",
+  "decimals": 18,
+  "kind": "bridged",
+  "by": "Arbitrum's bridge",
+  "group": "dai"
+}

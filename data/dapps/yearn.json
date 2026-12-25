@@ -1,0 +1,14 @@
+{
+  "name": "Yearn",
+  "category": "earn",
+  "description": "Vaults that move your tokens between other apps to earn more.",
+  "url": "https://yearn.fi",
+  "domains": [
+    "yearn.fi"
+  ],
+  "networks": [
+    "ethereum",
+    "polygon",
+    "arbitrum"
+  ]
+}

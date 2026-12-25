@@ -1,0 +1,12 @@
+{
+  "chainId": 11155111,
+  "name": "Sepolia Testnet",
+  "shortName": "Sepolia",
+  "explorer": "https://sepolia.etherscan.io",
+  "testnet": true,
+  "description": "A copy of Ethereum for developers to test on. Its coins are free and worth nothing.",
+  "website": "https://ethereum.org/developers/docs/networks/",
+  "rpc": [
+    "https://ethereum-sepolia-rpc.publicnode.com"
+  ]
+}

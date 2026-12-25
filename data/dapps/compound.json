@@ -1,0 +1,17 @@
+{
+  "name": "Compound",
+  "category": "lend",
+  "description": "Lend a token and earn interest, or borrow it against others.",
+  "url": "https://app.compound.xyz",
+  "domains": [
+    "app.compound.xyz"
+  ],
+  "oldDomains": [
+    "app.compound.finance"
+  ],
+  "networks": [
+    "ethereum",
+    "polygon",
+    "arbitrum"
+  ]
+}

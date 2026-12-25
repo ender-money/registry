@@ -1,8 +1,0 @@
-{
-  "symbol": "WBTC",
-  "name": "Wrapped BTC",
-  "decimals": 8,
-  "kind": "issued",
-  "by": "BitGo and BiT Global",
-  "group": "bitcoin"
-}

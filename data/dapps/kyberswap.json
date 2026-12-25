@@ -1,0 +1,15 @@
+{
+  "name": "KyberSwap",
+  "category": "swap",
+  "description": "Compares many exchanges on one network and swaps at the best price it finds.",
+  "url": "https://kyberswap.com",
+  "domains": [
+    "kyberswap.com"
+  ],
+  "networks": [
+    "ethereum",
+    "bnb",
+    "polygon",
+    "arbitrum"
+  ]
+}

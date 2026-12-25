@@ -34,7 +34,7 @@ const caller = (network: Network): Call => async (method, params) => {
 };
 
 export const tokenFaults = async (t: Token, call: Call): Promise<string[]> => {
-  const path = `tokens/${t.chainId}/${t.address}.json`;
+  const path = `tokens/${t.id}.json`;
   try {
     const [symbol, decimals] = await Promise.all([SYMBOL, DECIMALS].map((data) => call('eth_call', [{ to: t.address, data }, 'latest'])));
     if (symbol === '0x' || decimals === '0x') return [`${path}: there is no token at this address`];
@@ -53,7 +53,7 @@ export const chainFaults = async ({ networks, tokens }: Registry): Promise<strin
     networks.map(async (n) => {
       const call = caller(n);
       const id = await call('eth_chainId', []).catch((e: Error) => e.message);
-      if (Number(id) !== n.chainId) return [`networks/${n.chainId}.json: the RPC does not answer for this network (${id})`];
+      if (Number(id) !== n.chainId) return [`networks/${n.id}.json: the RPC does not answer for this network (${id})`];
       const faults: string[] = [];
       // One token at a time on a network: the RPCs are free ones.
       for (const t of tokens) if (t.chainId === n.chainId && t.address) faults.push(...(await tokenFaults(t, call)));

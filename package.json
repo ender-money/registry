@@ -8,6 +8,7 @@
   "scripts": {
     "check": "bun scripts/check.ts",
     "check:files": "bun scripts/check.ts --files",
+    "check:dapps": "bun scripts/check.ts --dapps",
     "build": "bun scripts/build.ts",
     "test": "bun test"
   }

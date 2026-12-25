@@ -1,0 +1,12 @@
+{
+  "chainId": 42161,
+  "name": "Arbitrum One",
+  "shortName": "Arbitrum",
+  "explorer": "https://arbiscan.io",
+  "description": "A layer 2 network, open since 2021. It groups many payments together and records them on Ethereum, so fees are lower. Fees are paid in ETH.",
+  "website": "https://arbitrum.io",
+  "rpc": [
+    "https://arb1.arbitrum.io/rpc",
+    "https://arbitrum-one-rpc.publicnode.com"
+  ]
+}

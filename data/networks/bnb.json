@@ -1,0 +1,12 @@
+{
+  "chainId": 56,
+  "name": "BNB Smart Chain",
+  "shortName": "BSC",
+  "explorer": "https://bscscan.com",
+  "description": "A separate network with its own validators, started in 2020. Its fees are low and are paid in BNB. Many of its tokens are Binance's versions of tokens from other networks.",
+  "website": "https://www.bnbchain.org",
+  "rpc": [
+    "https://bsc-rpc.publicnode.com",
+    "https://bsc-dataseed.bnbchain.org"
+  ]
+}

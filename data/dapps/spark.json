@@ -1,0 +1,16 @@
+{
+  "name": "Spark",
+  "category": "lend",
+  "description": "Save and lend stablecoins, or borrow them. It is part of the Sky ecosystem, once called MakerDAO.",
+  "url": "https://app.spark.finance",
+  "domains": [
+    "app.spark.finance"
+  ],
+  "oldDomains": [
+    "app.spark.fi"
+  ],
+  "networks": [
+    "ethereum",
+    "arbitrum"
+  ]
+}

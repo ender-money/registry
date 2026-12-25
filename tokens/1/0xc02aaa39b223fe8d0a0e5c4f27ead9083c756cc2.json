@@ -1,7 +1,0 @@
-{
-  "symbol": "WETH",
-  "name": "Wrapped Ether",
-  "decimals": 18,
-  "kind": "wrapped",
-  "group": "ether"
-}

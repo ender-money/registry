@@ -1,0 +1,15 @@
+{
+  "name": "Stargate",
+  "category": "bridge",
+  "description": "Moves tokens between networks. It uses LayerZero to carry the messages.",
+  "url": "https://stargate.finance",
+  "domains": [
+    "stargate.finance"
+  ],
+  "networks": [
+    "ethereum",
+    "bnb",
+    "polygon",
+    "arbitrum"
+  ]
+}

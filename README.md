@@ -1,26 +1,30 @@
 # Ender Registry
 
-The tokens that [Ender](https://ender.money) knows: what each contract is, who is behind it, and which tokens are versions of the same asset.
+What [Ender](https://ender.money) knows about tokens and dapps: what each contract is, who is behind it, which tokens are versions of the same asset, and which domain is a dapp's own.
 
 The files here are the source. The Ender wallet carries a copy of one version, so it asks no server what your tokens are.
 
 ## The files
 
 ```text
-networks/<chain ID>.json              a network
-networks/<chain ID>.svg               its icon
-tokens/<chain ID>/<contract>.json     a token; native.json is the network's own currency
-tokens/<chain ID>/<contract>.svg      its icon, if its group's icon does not fit
-groups/<id>.json                      a group of tokens
-groups/<id>.svg                       its icon
+data/                      everything that you can add to or change
+  networks/<id>.json       a network: ethereum, bnb, polygon, arbitrum, sepolia
+  tokens/<network>/<symbol>.json
+                           a token on that network, such as tokens/arbitrum/usdc.e.json
+  groups/<id>.json         tokens that are versions of one asset
+  dapps/<id>.json          a dapp
+scripts/, test/            the checks and the build
 ```
 
-The file's name is the token's identity. A contract is in lower case, so one token can only be here once.
+An icon is beside its file, with the same name and `.svg`. Networks, groups and dapps need one. A token needs one only if its group's icon does not fit.
 
 ### Token
 
+The file's name is the symbol in lower case. If a network has two real tokens with one symbol, the second adds a hyphen and a word (`usdc-other.json`), so a reviewer sees it. An address can be on a network once.
+
 | Field | | |
 |---|---|---|
+| `address` | required, except for `native` | The contract, in lower case |
 | `symbol`, `name` | required | What people read |
 | `decimals` | required | As the contract says |
 | `kind` | required | `native`: the network's own currency. `wrapped`: that currency as a token, made and undone by the contract itself. `issued`: made on this network by its issuer. `bridged`: stands for a token of another network |
@@ -43,7 +47,22 @@ A token does not need a group.
 
 ### Network
 
-`name`, `shortName`, `description`, `website`, `explorer` and `rpc`, all required, and `testnet` for a test network. The checks read the contracts through `rpc`.
+`chainId`, `name`, `shortName`, `description`, `website`, `explorer` and `rpc`, all required, and `testnet` for a test network. The checks read the contracts through `rpc`.
+
+### Dapp
+
+| Field | | |
+|---|---|---|
+| `name`, `description` | required | What people read |
+| `category` | required | `swap`, `lend`, `stake`, `earn`, `bridge`, `trade` or `tools` |
+| `url` | required | The page that opens the dapp |
+| `domains` | required | Each full host that it runs on now. `uniswap.org` does not stand for `app.uniswap.org` |
+| `oldDomains` | optional | Hosts that it left |
+| `networks` | required | The networks here that it works on. It can work on others too |
+
+- **The file's name is the dapp's ID, and it never changes**, not even when the dapp gets a new name or domain. It is never given to another dapp.
+- **Never trust an old domain.** It says that the dapp moved. Its next owner can be anyone.
+- A domain can be in one dapp only.
 
 ## Add or change a token
 
@@ -51,9 +70,15 @@ A token does not need a group.
 2. Run `bun run check`. It compares the token with its contract. `bun test` tests the checks.
 3. Open a pull request, and say where the contract's address comes from: a page of the issuer or the bridge.
 
+## Add or change a dapp
+
+1. Add the file and an icon.
+2. Run `bun run check:files` and `bun run check:dapps`. The second opens each dapp and says if it now leads to another domain.
+3. Open a pull request, and say where the dapp itself names its domain. For a move, link to where it says that it moved: a redirect alone can also mean that someone took the domain.
+
 The checks need [Bun](https://bun.sh) and nothing else. An icon is an SVG with a square `viewBox` that fills the whole square (the wallet cuts it to a circle), with shapes only.
 
-A place in this registry says what a token is. It is not advice to buy it, and not a promise that it is safe.
+A place in this registry says what a token or a dapp is. It is not advice to use it, and not a promise that it is safe.
 
 ## Use the data
 

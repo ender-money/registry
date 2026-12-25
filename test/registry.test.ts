@@ -3,10 +3,11 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { decodeText, tokenFaults } from '../scripts/chain';
-import { iconFaults, read, type Token } from '../scripts/registry';
+import { visit } from '../scripts/dapps';
+import { type Dapp, iconFaults, read, type Token } from '../scripts/registry';
 
-const ROOT = join(import.meta.dir, '..');
-const USDC = 'tokens/1/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48';
+const ROOT = join(import.meta.dir, '..', 'data');
+const USDC = 'tokens/ethereum/usdc';
 const made: string[] = [];
 afterEach(() => {
   for (const dir of made.splice(0)) rmSync(dir, { recursive: true });
@@ -15,35 +16,66 @@ afterEach(() => {
 const faultsAfter = (change: (dir: string) => void): string => {
   const dir = mkdtempSync(join(tmpdir(), 'registry-'));
   made.push(dir);
-  for (const part of ['tokens', 'groups', 'networks']) cpSync(join(ROOT, part), join(dir, part), { recursive: true });
+  cpSync(ROOT, dir, { recursive: true });
   change(dir);
   return read(dir).faults.join('\n');
 };
 const put = (path: string, o: object) => (dir: string) => writeFileSync(join(dir, path), `${JSON.stringify(o, null, 2)}\n`);
 const edit = (path: string, o: object) => (dir: string) => put(path, { ...(JSON.parse(readFileSync(join(dir, path), 'utf8')) as object), ...o })(dir);
-const FAKE = { symbol: 'USDC', name: 'USD Coin', decimals: 6, kind: 'issued', by: 'Circle', group: 'usd-coin' };
+const FAKE = { address: `0x${'1'.repeat(40)}`, symbol: 'USDC', name: 'USD Coin', decimals: 6, kind: 'issued', by: 'Circle', group: 'usd-coin' };
 
 test('the registry has no faults', () => {
   expect(read(ROOT).faults).toEqual([]);
 });
 
 test('each file is one token of one network', () => {
-  const upper = 'tokens/1/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48.json';
-  expect(faultsAfter(put(upper, FAKE))).toContain('lower case');
-  expect(faultsAfter(put('tokens/1/usdc.json', FAKE))).toContain('lower case');
-  expect(faultsAfter(edit('tokens/1/native.json', { kind: 'issued', by: 'Circle' }))).toContain('only native.json');
-  expect(faultsAfter((dir) => rmSync(join(dir, 'tokens/1/native.json')))).toContain('there is no tokens/1/native.json');
-  expect(faultsAfter((dir) => rmSync(join(dir, 'networks/1.json')))).toContain('there is no networks/1.json');
-  expect(faultsAfter((dir) => rmSync(join(dir, 'networks/1.svg')))).toContain('the network has no icon');
-  expect(faultsAfter(edit('networks/1.json', { description: undefined }))).toContain('"description" must be');
+  // A second token with a known symbol: only under a name that shows it, and never at the same address.
+  expect(faultsAfter(put('tokens/ethereum/usdc-other.json', FAKE))).toBe('');
+  expect(faultsAfter(put('tokens/ethereum/circle.json', FAKE))).toContain('the name must be the symbol');
+  expect(faultsAfter(put('tokens/ethereum/USDC-2.json', FAKE))).toContain('the name must be lower case');
+  expect(faultsAfter(put('tokens/ethereum/usdc-other.json', { ...FAKE, address: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48' }))).toContain('tokens/ethereum/usdc-other.json has the address');
+  expect(faultsAfter(edit(`${USDC}.json`, { address: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48' }))).toContain('"address" must be');
+  expect(faultsAfter(edit(`${USDC}.json`, { address: undefined }))).toContain('a token needs "address"');
+  expect(faultsAfter(edit('tokens/ethereum/eth.json', { kind: 'issued', by: 'Circle' }))).toContain('a token needs "address"');
+  expect(faultsAfter((dir) => rmSync(join(dir, 'tokens/ethereum/eth.json')))).toContain('no token in tokens/ethereum has the kind "native"');
+});
+
+test('a network has a file, an icon and its own chain ID', () => {
+  expect(faultsAfter((dir) => rmSync(join(dir, 'networks/ethereum.json')))).toContain('there is no good networks/ethereum.json');
+  expect(faultsAfter((dir) => rmSync(join(dir, 'networks/ethereum.svg')))).toContain('networks/ethereum.json: there is no icon');
+  expect(faultsAfter(edit('networks/ethereum.json', { chainId: 56 }))).toContain('has the chain ID 56 too');
+  expect(faultsAfter(edit('networks/ethereum.json', { description: undefined }))).toContain('"description" must be');
   expect(faultsAfter(edit('groups/dai.json', { about: '' }))).toContain('"about" must be');
+});
+
+test('a dapp has full domains that no other dapp has', () => {
+  const at = 'dapps/uniswap.json';
+  expect(faultsAfter(edit(at, { domains: ['*.uniswap.org'] }))).toContain('"domains" must be');
+  expect(faultsAfter(edit(at, { domains: ['app.uniswap.org', 'xn--niswap-8ya.org'] }))).toContain('"domains" must be');
+  expect(faultsAfter(edit(at, { domains: ['uniswap.org'] }))).toContain('"domains" must have the host of "url"');
+  expect(faultsAfter(edit(at, { url: 'https://app.uniswap.org:8443' }))).toContain('"domains" must have the host of "url"');
+  expect(faultsAfter(edit(at, { domains: ['app.uniswap.org', 'app.aave.com'] }))).toContain('dapps/aave.json has the domain app.aave.com too');
+  expect(faultsAfter(edit(at, { oldDomains: ['app.uniswap.org'] }))).toContain('has the domain app.uniswap.org too');
+  expect(faultsAfter(edit(at, { networks: ['base'] }))).toContain('there is no network "base"');
+  expect(faultsAfter(edit(at, { category: 'dex' }))).toContain('"category" must be');
+  expect(faultsAfter((dir) => rmSync(join(dir, 'dapps/uniswap.svg')))).toContain('there is no icon');
+});
+
+test('a dapp that moved is a fault, and one that refuses the visit is not', async () => {
+  const dapp = { id: 'one', url: 'https://one.example', domains: ['one.example'] } as Dapp;
+  const answer = (url: string, status = 200) => async () => ({ url, status, ok: status < 400 });
+  expect(await visit(dapp, answer('https://one.example/swap'))).toEqual({ dapp });
+  expect((await visit(dapp, answer('https://two.example/'))).fault).toContain('now leads to two.example');
+  expect((await visit(dapp, answer('https://one.example/', 403))).fault).toBeUndefined();
+  expect((await visit(dapp, answer('https://one.example/', 403))).note).toContain('answered 403');
+  expect((await visit(dapp, () => Promise.reject(new Error('no answer')))).note).toContain('no answer');
 });
 
 test('a group has a file, an icon and two tokens, and no test token', () => {
   expect(faultsAfter(edit(`${USDC}.json`, { group: 'usdcoin' }))).toContain('there is no group "usdcoin"');
-  expect(faultsAfter(edit('tokens/11155111/native.json', { group: 'ether' }))).toContain('a test token has no value');
-  expect(faultsAfter(edit('tokens/56/native.json', { group: 'ether' }))).toContain('groups/bnb.json: a group needs two');
-  expect(faultsAfter((dir) => rmSync(join(dir, 'groups/dai.svg')))).toContain('the group has no icon');
+  expect(faultsAfter(edit('tokens/sepolia/eth.json', { group: 'ether' }))).toContain('a test token has no value');
+  expect(faultsAfter(edit('tokens/bnb/bnb.json', { group: 'ether' }))).toContain('groups/bnb.json: a group needs two');
+  expect(faultsAfter((dir) => rmSync(join(dir, 'groups/dai.svg')))).toContain('groups/dai.json: there is no icon');
 });
 
 test('a file has the known fields only, each once, and no hidden characters', () => {
@@ -73,7 +105,7 @@ test('an icon is a drawing only', () => {
     '<svg viewBox="0 0 24 12"></svg>',
     svg(`<path d="${'M0 0'.repeat(6_000)}"/>`),
   ]) expect(iconFaults(bad), bad.slice(0, 120)).not.toEqual([]);
-  expect(faultsAfter((dir) => writeFileSync(join(dir, 'tokens/1/0x01.svg'), svg('')))).toContain('no file uses this icon');
+  expect(faultsAfter((dir) => writeFileSync(join(dir, 'tokens/ethereum/other.svg'), svg('')))).toContain('no file uses this icon');
 });
 
 const word = (n: number) => n.toString(16).padStart(64, '0');
@@ -83,7 +115,7 @@ const bytes32 = (s: string) => `0x${Buffer.from(s).toString('hex').padEnd(64, '0
 test('a token is compared with its contract', async () => {
   expect(decodeText(string('USD₮0'))).toBe('USD₮0');
   expect(decodeText(bytes32('MKR'))).toBe('MKR');
-  const token = { chainId: 1, address: '0x01', symbol: 'USDC.e', name: 'USD Coin', decimals: 6, kind: 'bridged' } as Token;
+  const token = { id: 'ethereum/usdc.e', chainId: 1, address: '0x01', symbol: 'USDC.e', name: 'USD Coin', decimals: 6, kind: 'bridged' } as Token;
   const contract = (symbol: string, decimals: number) => async (_: string, params: unknown[]) => ((params[0] as { data: string }).data === '0x313ce567' ? `0x${word(decimals)}` : string(symbol));
   expect(await tokenFaults({ ...token, onchainSymbol: 'USDC' }, contract('USDC', 6))).toEqual([]);
   expect((await tokenFaults(token, contract('USDC', 6))).join()).toContain('the contract\'s symbol is "USDC"');

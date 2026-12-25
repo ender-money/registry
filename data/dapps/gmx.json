@@ -1,0 +1,12 @@
+{
+  "name": "GMX",
+  "category": "trade",
+  "description": "Trade with borrowed money against pools that others fund. You can lose all that you put in.",
+  "url": "https://app.gmx.io",
+  "domains": [
+    "app.gmx.io"
+  ],
+  "networks": [
+    "arbitrum"
+  ]
+}

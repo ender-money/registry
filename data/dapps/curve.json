@@ -1,0 +1,18 @@
+{
+  "name": "Curve",
+  "category": "swap",
+  "description": "Swap tokens that are close in price, such as two stablecoins. It also has loans in its own stablecoin.",
+  "url": "https://www.curve.finance",
+  "domains": [
+    "www.curve.finance"
+  ],
+  "oldDomains": [
+    "curve.fi"
+  ],
+  "networks": [
+    "ethereum",
+    "bnb",
+    "polygon",
+    "arbitrum"
+  ]
+}
