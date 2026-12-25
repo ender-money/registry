@@ -16,7 +16,7 @@ data/                      everything that you can add to or change
 scripts/, test/            the checks and the build
 ```
 
-An icon is beside its file, with the same name and `.svg`. Networks, groups and dapps need one. A token needs one only if its group's icon does not fit.
+An icon is beside its file, with the same name and `.svg`. Networks, groups and dapps need one. A token has its group's icon if it has none of its own, so a token with no group needs one.
 
 ### Token
 
@@ -29,7 +29,8 @@ The file's name is the contract's address in lower case, because two contracts o
 | `kind` | required | `native`: the network's own currency. `wrapped`: that currency as a token, made and undone by the contract itself. `issued`: made on this network by its issuer. `bridged`: stands for a token of another network |
 | `by` | for `issued` and `bridged` | The issuer, or who runs the bridge |
 | `group` | optional | The ID of a group |
-| `description`, `website` | optional | For a token with no group. A token in a group has the group's |
+| `description` | required with no group | What it is. A token in a group has the group's, unless it has its own |
+| `website` | optional | The same: its own, or its group's |
 | `onchainSymbol` | if it differs | The contract's own symbol, if `symbol` is not the same. Bridged USDC calls itself "USDC"; here it is "USDC.e" |
 
 ### Group
@@ -65,7 +66,7 @@ A token does not need a group.
 
 ## Add or change a token
 
-1. Add the file, and an icon if the token has no group.
+1. Add the file, and an icon if the token has no group or has a logo of its own.
 2. Run `bun run check`. It compares the token with its contract. `bun test` tests the checks.
 3. Open a pull request, and say where the contract's address comes from: a page of the issuer or the bridge.
 

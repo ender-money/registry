@@ -75,6 +75,14 @@ test('a group has a file, an icon and two tokens, and no test token', () => {
   expect(faultsAfter((dir) => rmSync(join(dir, 'groups/dai.svg')))).toContain('groups/dai.json: there is no icon');
 });
 
+test('every token has an icon and a description, its own or its group\'s', () => {
+  const alone = `tokens/ethereum/0x${'1'.repeat(40)}.json`;
+  const faults = faultsAfter(put(alone, { ...FAKE, group: undefined }));
+  expect(faults).toContain('a token with no group needs an icon');
+  expect(faults).toContain('a token with no group needs a "description"');
+  expect(faultsAfter(put(alone, FAKE))).toBe('');
+});
+
 test('a file has the known fields only, each once, and no hidden characters', () => {
   expect(faultsAfter(edit(`${USDC}.json`, { verified: true }))).toContain('"verified" is not a field');
   expect(faultsAfter(edit(`${USDC}.json`, { symbol: 'USDC\u200b' }))).toContain('"symbol" must be');

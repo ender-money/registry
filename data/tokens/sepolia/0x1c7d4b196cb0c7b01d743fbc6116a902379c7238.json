@@ -3,5 +3,6 @@
   "name": "USD Coin",
   "decimals": 6,
   "kind": "issued",
-  "by": "Circle"
+  "by": "Circle",
+  "description": "Test USDC from Circle, for trying things on Sepolia. It has no value."
 }

@@ -2,5 +2,6 @@
   "symbol": "WETH",
   "name": "Wrapped Ether",
   "decimals": 18,
-  "kind": "wrapped"
+  "kind": "wrapped",
+  "description": "Test ether as a token, for apps that work with tokens only. It has no value."
 }

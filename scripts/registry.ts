@@ -205,6 +205,9 @@ export const read = (root: string): { registry: Registry; faults: string[] } => 
       if ((t.kind === 'native') !== (file === 'native')) faults.push(`${path}: only native.json has the kind "native"`);
       if ((t.kind === 'issued' || t.kind === 'bridged') !== (t.by !== undefined)) faults.push(`${path}: an issued or a bridged token needs "by", and no other token has it`);
       if (t.group && !existsSync(join(root, `groups/${t.group}.json`))) faults.push(`${path}: there is no group "${t.group}"`);
+      // So the wallet and the website always have something to show.
+      if (!t.group && !icon) faults.push(`${path}: a token with no group needs an icon (tokens/${id}/${file}.svg)`);
+      if (!t.group && !t.description) faults.push(`${path}: a token with no group needs a "description"`);
       if (t.group && network.testnet) faults.push(`${path}: a test token has no value, so it cannot be in a group`);
       if (t.onchainSymbol === t.symbol) faults.push(`${path}: "onchainSymbol" is only for a symbol that differs from the contract's`);
       tokens.push({ id: `${id}/${file}`, chainId: network.chainId, address: file === 'native' ? null : file, ...t, ...(icon && { icon }) });
