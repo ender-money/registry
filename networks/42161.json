@@ -1,0 +1,9 @@
+{
+  "name": "Arbitrum One",
+  "shortName": "Arbitrum",
+  "explorer": "https://arbiscan.io",
+  "rpc": [
+    "https://arb1.arbitrum.io/rpc",
+    "https://arbitrum-one-rpc.publicnode.com"
+  ]
+}

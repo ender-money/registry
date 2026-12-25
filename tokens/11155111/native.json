@@ -1,0 +1,6 @@
+{
+  "symbol": "ETH",
+  "name": "Sepolia Ether",
+  "decimals": 18,
+  "kind": "native"
+}

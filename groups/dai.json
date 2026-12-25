@@ -1,0 +1,6 @@
+{
+  "name": "Dai",
+  "symbol": "DAI",
+  "description": "A stablecoin that follows the US dollar, backed by assets locked in the Sky protocol (formerly MakerDAO).",
+  "website": "https://sky.money"
+}

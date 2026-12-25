@@ -1,0 +1,6 @@
+{
+  "name": "Bitcoin",
+  "symbol": "BTC",
+  "description": "The first cryptocurrency. It lives on its own network, so on other networks a token stands for it, backed by bitcoin that a company holds.",
+  "website": "https://bitcoin.org"
+}

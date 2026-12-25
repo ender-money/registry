@@ -1,0 +1,9 @@
+{
+  "name": "Sepolia Testnet",
+  "shortName": "Sepolia",
+  "explorer": "https://sepolia.etherscan.io",
+  "testnet": true,
+  "rpc": [
+    "https://ethereum-sepolia-rpc.publicnode.com"
+  ]
+}

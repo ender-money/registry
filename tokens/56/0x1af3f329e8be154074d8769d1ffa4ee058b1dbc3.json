@@ -1,0 +1,8 @@
+{
+  "symbol": "DAI",
+  "name": "Dai Token",
+  "decimals": 18,
+  "kind": "bridged",
+  "by": "Binance",
+  "group": "dai"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "USD Coin",
+  "symbol": "USDC",
+  "description": "A stablecoin that follows the US dollar, issued by Circle.",
+  "website": "https://www.circle.com/usdc"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Ethereum Mainnet",
+  "shortName": "Ethereum",
+  "explorer": "https://etherscan.io",
+  "rpc": [
+    "https://eth.drpc.org",
+    "https://ethereum-rpc.publicnode.com"
+  ]
+}

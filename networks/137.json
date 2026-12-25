@@ -1,0 +1,9 @@
+{
+  "name": "Polygon",
+  "shortName": "Polygon",
+  "explorer": "https://polygonscan.com",
+  "rpc": [
+    "https://polygon-bor-rpc.publicnode.com",
+    "https://polygon.drpc.org"
+  ]
+}

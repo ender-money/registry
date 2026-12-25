@@ -1,0 +1,9 @@
+{
+  "name": "BNB Smart Chain",
+  "shortName": "BSC",
+  "explorer": "https://bscscan.com",
+  "rpc": [
+    "https://bsc-rpc.publicnode.com",
+    "https://bsc-dataseed.bnbchain.org"
+  ]
+}

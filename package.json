@@ -1,0 +1,14 @@
+{
+  "name": "@ender/registry",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "bun@1.4.0",
+  "scripts": {
+    "check": "bun scripts/check.ts",
+    "check:files": "bun scripts/check.ts --files",
+    "build": "bun scripts/build.ts",
+    "test": "bun test"
+  }
+}
