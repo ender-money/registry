@@ -2,5 +2,6 @@
   "name": "POL",
   "symbol": "POL",
   "description": "The currency of Polygon, which pays its network fees. It replaced MATIC.",
-  "website": "https://polygon.technology"
+  "website": "https://polygon.technology",
+  "about": "WPOL is POL in the form of a token, for apps that work only with tokens. Its contract swaps one for the other at any time, one for one. It was called WMATIC before."
 }

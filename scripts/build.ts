@@ -13,7 +13,7 @@ mkdirSync(out, { recursive: true });
 // The RPCs are for the checks only.
 const networks = registry.networks.map(({ rpc: _, ...n }) => n);
 writeFileSync(join(out, 'registry.json'), `${JSON.stringify({ version: 1, ...registry, networks }, null, 2)}\n`);
-for (const { icon } of [...registry.groups, ...registry.tokens]) {
+for (const { icon } of [...registry.networks, ...registry.groups, ...registry.tokens]) {
   if (!icon) continue;
   mkdirSync(dirname(join(out, icon)), { recursive: true });
   copyFileSync(join(root, icon), join(out, icon));

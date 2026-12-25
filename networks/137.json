@@ -2,6 +2,8 @@
   "name": "Polygon",
   "shortName": "Polygon",
   "explorer": "https://polygonscan.com",
+  "description": "A separate network with its own validators, started in 2020 and closely tied to Ethereum. Its fees are low and are paid in POL, which was called MATIC until 2024.",
+  "website": "https://polygon.technology",
   "rpc": [
     "https://polygon-bor-rpc.publicnode.com",
     "https://polygon.drpc.org"

@@ -2,5 +2,6 @@
   "name": "Tether",
   "symbol": "USDT",
   "description": "A stablecoin that follows the US dollar, issued by Tether.",
-  "website": "https://tether.to"
+  "website": "https://tether.to",
+  "about": "Tether issues USDT on Ethereum. USDT0, on Arbitrum and Polygon, stands for USDT that is locked on Ethereum. On BNB Smart Chain, USDT is Binance's version."
 }

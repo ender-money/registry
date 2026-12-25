@@ -8,6 +8,7 @@ The files here are the source. The Ender wallet carries a copy of one version, s
 
 ```text
 networks/<chain ID>.json              a network
+networks/<chain ID>.svg               its icon
 tokens/<chain ID>/<contract>.json     a token; native.json is the network's own currency
 tokens/<chain ID>/<contract>.svg      its icon, if its group's icon does not fit
 groups/<id>.json                      a group of tokens
@@ -30,7 +31,7 @@ The file's name is the token's identity. A contract is in lower case, so one tok
 
 ### Group
 
-`name`, `symbol`, `description` and `website`, all required.
+`name`, `symbol`, `description`, `website` and `about`, all required. `description` says what the asset is. `about` says how its versions differ, and who each one depends on.
 
 The wallet shows a group as one row and adds up the amounts, so:
 
@@ -39,6 +40,10 @@ The wallet shows a group as one row and adds up the amounts, so:
 - **Test tokens have no group.** They have no value.
 
 A token does not need a group.
+
+### Network
+
+`name`, `shortName`, `description`, `website`, `explorer` and `rpc`, all required, and `testnet` for a test network. The checks read the contracts through `rpc`.
 
 ## Add or change a token
 

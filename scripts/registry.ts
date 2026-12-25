@@ -7,8 +7,8 @@ import { basename, join } from 'node:path';
  */
 
 export type Kind = 'native' | 'wrapped' | 'issued' | 'bridged';
-export type Network = { chainId: number; name: string; shortName: string; explorer: string; testnet?: true; rpc: string[] };
-export type Group = { id: string; name: string; symbol: string; description: string; website: string; icon: string };
+export type Network = { chainId: number; name: string; shortName: string; explorer: string; testnet?: true; description: string; website: string; rpc: string[]; icon: string };
+export type Group = { id: string; name: string; symbol: string; description: string; website: string; about: string; icon: string };
 export type Token = {
   chainId: number;
   /** Lower case. `null`: the network's own currency. */
@@ -47,6 +47,8 @@ const NETWORK: Record<string, Rule> = {
   shortName: { need: true, ...text(20) },
   explorer: { need: true, ...url },
   testnet: { ok: (v) => v === true, is: 'true, or not there' },
+  description: { need: true, ...text(280) },
+  website: { need: true, ...url },
   rpc: { need: true, ok: (v) => Array.isArray(v) && v.length > 0 && v.every(isUrl), is: 'a list of https addresses' },
 };
 const GROUP: Record<string, Rule> = {
@@ -54,6 +56,7 @@ const GROUP: Record<string, Rule> = {
   symbol: { need: true, ...text(12) },
   description: { need: true, ...text(280) },
   website: { need: true, ...url },
+  about: { need: true, ...text(400) },
 };
 const TOKEN: Record<string, Rule> = {
   symbol: { need: true, ...text(12) },
@@ -122,14 +125,17 @@ export const read = (root: string): { registry: Registry; faults: string[] } => 
   };
 
   const networks: Network[] = [];
-  for (const file of list('networks')) {
+  for (const file of list('networks').filter((f) => !f.endsWith('.svg'))) {
     const path = `networks/${file}`;
     if (!/^[1-9]\d*\.json$/.test(file)) {
       faults.push(`${path}: the name must be the chain ID and .json`);
       continue;
     }
+    const id = basename(file, '.json');
+    const own = icon(`networks/${id}.svg`);
+    if (!own) faults.push(`${path}: the network has no icon (networks/${id}.svg)`);
     const o = fields(path, NETWORK);
-    if (o) networks.push({ chainId: Number(basename(file, '.json')), ...o } as Network);
+    if (o) networks.push({ chainId: Number(id), ...o, icon: own ?? '' } as Network);
   }
   networks.sort((a, b) => a.chainId - b.chainId);
 
@@ -176,6 +182,6 @@ export const read = (root: string): { registry: Registry; faults: string[] } => 
 
   for (const g of groups) if (tokens.filter((t) => t.group === g.id).length < 2) faults.push(`groups/${g.id}.json: a group needs two tokens or more`);
   for (const n of networks) if (!tokens.some((t) => t.chainId === n.chainId && !t.address)) faults.push(`networks/${n.chainId}.json: there is no tokens/${n.chainId}/native.json`);
-  for (const dir of ['groups', ...list('tokens').map((c) => `tokens/${c}`)]) for (const f of list(dir)) if (f.endsWith('.svg') && !seen.has(`${dir}/${f}`)) faults.push(`${dir}/${f}: no file uses this icon`);
+  for (const dir of ['networks', 'groups', ...list('tokens').map((c) => `tokens/${c}`)]) for (const f of list(dir)) if (f.endsWith('.svg') && !seen.has(`${dir}/${f}`)) faults.push(`${dir}/${f}: no file uses this icon`);
   return { registry: { networks, groups, tokens }, faults };
 };

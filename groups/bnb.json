@@ -2,5 +2,6 @@
   "name": "BNB",
   "symbol": "BNB",
   "description": "The currency of BNB Smart Chain, which pays its network fees.",
-  "website": "https://www.bnbchain.org"
+  "website": "https://www.bnbchain.org",
+  "about": "WBNB is BNB in the form of a token, for apps that work only with tokens. Its contract swaps one for the other at any time, one for one."
 }

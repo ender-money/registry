@@ -34,6 +34,9 @@ test('each file is one token of one network', () => {
   expect(faultsAfter(edit('tokens/1/native.json', { kind: 'issued', by: 'Circle' }))).toContain('only native.json');
   expect(faultsAfter((dir) => rmSync(join(dir, 'tokens/1/native.json')))).toContain('there is no tokens/1/native.json');
   expect(faultsAfter((dir) => rmSync(join(dir, 'networks/1.json')))).toContain('there is no networks/1.json');
+  expect(faultsAfter((dir) => rmSync(join(dir, 'networks/1.svg')))).toContain('the network has no icon');
+  expect(faultsAfter(edit('networks/1.json', { description: undefined }))).toContain('"description" must be');
+  expect(faultsAfter(edit('groups/dai.json', { about: '' }))).toContain('"about" must be');
 });
 
 test('a group has a file, an icon and two tokens, and no test token', () => {

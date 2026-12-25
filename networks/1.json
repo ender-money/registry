@@ -2,6 +2,8 @@
   "name": "Ethereum Mainnet",
   "shortName": "Ethereum",
   "explorer": "https://etherscan.io",
+  "description": "The network where smart contracts began, in 2015. Many other networks rely on it for their security. Its fees are often higher than theirs, and are paid in ETH.",
+  "website": "https://ethereum.org",
   "rpc": [
     "https://eth.drpc.org",
     "https://ethereum-rpc.publicnode.com"

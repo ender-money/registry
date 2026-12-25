@@ -1,6 +1,6 @@
 # Third-party files
 
-The icons (`groups/*.svg` and `tokens/**/*.svg`) come from [web3icons](https://github.com/0xa3k5/web3icons), at commit `a894e5907b2ecb96802ccf743e439ac8806e7e86`, with this licence:
+The icons (`networks/*.svg`, `groups/*.svg` and `tokens/**/*.svg`) come from [web3icons](https://github.com/0xa3k5/web3icons), at commit `a894e5907b2ecb96802ccf743e439ac8806e7e86`, with this licence:
 
 ```text
 MIT License
