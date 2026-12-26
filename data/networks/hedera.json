@@ -1,0 +1,12 @@
+{
+  "chainId": 295,
+  "name": "Hedera",
+  "shortName": "Hedera",
+  "explorer": "https://hashscan.io/mainnet",
+  "description": "A network of its own, open since 2019. Known companies and universities run it. Fees are paid in HBAR.",
+  "website": "https://hedera.com",
+  "rpc": [
+    "https://mainnet.hashio.io/api",
+    "https://hedera.linkpool.pro"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Euler",
+  "category": "lend",
+  "description": "Lend and borrow in vaults. Anyone can make one, so each has its own rules and risk.",
+  "url": "https://app.euler.finance",
+  "domains": [
+    "app.euler.finance"
+  ],
+  "networks": [
+    "ethereum",
+    "bnb",
+    "arbitrum",
+    "monad",
+    "base",
+    "avalanche",
+    "plasma",
+    "unichain",
+    "hyperevm",
+    "sonic",
+    "linea"
+  ]
+}

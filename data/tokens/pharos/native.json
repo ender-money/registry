@@ -1,0 +1,7 @@
+{
+  "symbol": "PROS",
+  "name": "Pharos",
+  "decimals": 18,
+  "kind": "native",
+  "description": "The currency of Pharos. It pays the network fees there."
+}

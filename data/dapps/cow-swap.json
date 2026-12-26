@@ -1,0 +1,21 @@
+{
+  "name": "CoW Swap",
+  "category": "swap",
+  "description": "You sign an order, and others compete to fill it. They pay the network fee and take it from the swap.",
+  "url": "https://swap.cow.fi",
+  "domains": [
+    "swap.cow.fi"
+  ],
+  "networks": [
+    "ethereum",
+    "bnb",
+    "polygon",
+    "arbitrum",
+    "sepolia",
+    "base",
+    "gnosis",
+    "avalanche",
+    "ink",
+    "plasma"
+  ]
+}

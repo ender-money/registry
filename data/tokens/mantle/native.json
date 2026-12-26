@@ -1,0 +1,7 @@
+{
+  "symbol": "MNT",
+  "name": "Mantle",
+  "decimals": 18,
+  "kind": "native",
+  "description": "The currency of Mantle. It pays the network fees there."
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Morpho",
+  "category": "lend",
+  "description": "Lend through vaults that others manage, or borrow from separate markets, each with its own risk.",
+  "url": "https://app.morpho.org",
+  "domains": [
+    "app.morpho.org"
+  ],
+  "networks": [
+    "ethereum",
+    "polygon",
+    "arbitrum",
+    "base",
+    "robinhood",
+    "stable",
+    "arc",
+    "hyperevm",
+    "pharos",
+    "monad",
+    "flare",
+    "world-chain",
+    "katana",
+    "citrea",
+    "etherlink",
+    "unichain",
+    "megaeth",
+    "celo"
+  ]
+}

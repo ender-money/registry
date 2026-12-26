@@ -1,0 +1,7 @@
+{
+  "symbol": "BERA",
+  "name": "Berachain",
+  "decimals": 18,
+  "kind": "native",
+  "description": "The currency of Berachain. It pays the network fees there."
+}

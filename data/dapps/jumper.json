@@ -1,0 +1,50 @@
+{
+  "name": "Jumper",
+  "category": "bridge",
+  "description": "Compares bridges and exchanges, and moves or swaps tokens between networks in one step.",
+  "url": "https://jumper.xyz",
+  "domains": [
+    "jumper.xyz"
+  ],
+  "oldDomains": [
+    "jumper.exchange"
+  ],
+  "networks": [
+    "ethereum",
+    "bnb",
+    "polygon",
+    "arbitrum",
+    "robinhood",
+    "base",
+    "hyperevm",
+    "monad",
+    "optimism",
+    "avalanche",
+    "gnosis",
+    "unichain",
+    "sei",
+    "immutable",
+    "flare",
+    "sonic",
+    "pharos",
+    "soneium",
+    "ronin",
+    "cronos",
+    "fraxtal",
+    "rootstock",
+    "zksync",
+    "celo",
+    "etherlink",
+    "megaeth",
+    "world-chain",
+    "mantle",
+    "arc",
+    "ink",
+    "linea",
+    "flow",
+    "katana",
+    "berachain",
+    "plasma",
+    "stable"
+  ]
+}

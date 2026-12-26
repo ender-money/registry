@@ -1,0 +1,7 @@
+{
+  "symbol": "XPL",
+  "name": "Plasma",
+  "decimals": 18,
+  "kind": "native",
+  "description": "The currency of Plasma. It pays the network fees there."
+}

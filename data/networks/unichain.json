@@ -1,0 +1,13 @@
+{
+  "chainId": 130,
+  "name": "Unichain",
+  "shortName": "Unichain",
+  "explorer": "https://uniscan.xyz",
+  "description": "A layer 2 network from the company behind Uniswap, open since 2025. It records its payments on Ethereum. Fees are paid in ETH.",
+  "website": "https://www.unichain.org",
+  "rpc": [
+    "https://mainnet.unichain.org",
+    "https://unichain-rpc.publicnode.com",
+    "https://unichain.drpc.org"
+  ]
+}

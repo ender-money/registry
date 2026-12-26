@@ -1,0 +1,13 @@
+{
+  "chainId": 43114,
+  "name": "Avalanche C-Chain",
+  "shortName": "Avalanche",
+  "explorer": "https://snowscan.xyz",
+  "description": "A network of its own, open since 2020. The C-Chain is the part of Avalanche that runs apps. Fees are paid in AVAX.",
+  "website": "https://www.avalanche.com",
+  "rpc": [
+    "https://api.avax.network/ext/bc/C/rpc",
+    "https://avalanche-c-chain-rpc.publicnode.com",
+    "https://avalanche.drpc.org"
+  ]
+}

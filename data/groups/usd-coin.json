@@ -1,0 +1,7 @@
+{
+  "name": "USD Coin",
+  "symbol": "USDC",
+  "description": "A stablecoin that follows the US dollar. Circle issues the original.",
+  "website": "https://www.circle.com/usdc",
+  "about": "Circle issues USDC on Ethereum, Arbitrum, Polygon and its own network, Arc, and pays out a dollar for each. USDC.e is an older version that came over a bridge: Circle did not issue it and does not pay it out. On BNB Smart Chain, USDC is Binance's version."
+}

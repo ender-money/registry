@@ -1,0 +1,12 @@
+{
+  "chainId": 1868,
+  "name": "Soneium",
+  "shortName": "Soneium",
+  "explorer": "https://soneium.blockscout.com",
+  "description": "A layer 2 network from Sony, open since 2025. It records its payments on Ethereum. Fees are paid in ETH.",
+  "website": "https://soneium.org",
+  "rpc": [
+    "https://rpc.soneium.org",
+    "https://soneium.drpc.org"
+  ]
+}

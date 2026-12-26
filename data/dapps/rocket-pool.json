@@ -1,0 +1,12 @@
+{
+  "name": "Rocket Pool",
+  "category": "stake",
+  "description": "Stake ETH with many independent operators and get rETH, a token that grows in value with the rewards.",
+  "url": "https://stake.rocketpool.net",
+  "domains": [
+    "stake.rocketpool.net"
+  ],
+  "networks": [
+    "ethereum"
+  ]
+}

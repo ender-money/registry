@@ -1,0 +1,12 @@
+{
+  "chainId": 14,
+  "name": "Flare",
+  "shortName": "Flare",
+  "explorer": "https://flare-explorer.flare.network",
+  "description": "A network of its own, open since 2022. It brings prices and data from other networks to its apps. Fees are paid in FLR.",
+  "website": "https://flare.network",
+  "rpc": [
+    "https://flare-api.flare.network/ext/C/rpc",
+    "https://flare.drpc.org"
+  ]
+}

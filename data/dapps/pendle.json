@@ -1,0 +1,19 @@
+{
+  "name": "Pendle",
+  "category": "earn",
+  "description": "Splits a token that earns interest into the token and its future interest, so you can fix a rate or trade it.",
+  "url": "https://app.pendle.finance",
+  "domains": [
+    "app.pendle.finance"
+  ],
+  "networks": [
+    "ethereum",
+    "bnb",
+    "arbitrum",
+    "monad",
+    "hyperevm",
+    "base",
+    "plasma",
+    "sonic"
+  ]
+}

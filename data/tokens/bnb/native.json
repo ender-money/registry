@@ -1,0 +1,7 @@
+{
+  "symbol": "BNB",
+  "name": "BNB",
+  "decimals": 18,
+  "kind": "native",
+  "group": "bnb"
+}

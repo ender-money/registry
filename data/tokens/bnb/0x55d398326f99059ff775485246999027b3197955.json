@@ -1,0 +1,8 @@
+{
+  "symbol": "USDT",
+  "name": "Tether USD",
+  "decimals": 18,
+  "kind": "bridged",
+  "by": "Binance",
+  "group": "tether"
+}

@@ -1,0 +1,13 @@
+{
+  "chainId": 10,
+  "name": "OP Mainnet",
+  "shortName": "Optimism",
+  "explorer": "https://optimistic.etherscan.io",
+  "description": "A layer 2 network, open since 2021. Its software, the OP Stack, runs many other networks too, Base among them. It records its payments on Ethereum. Fees are paid in ETH.",
+  "website": "https://optimism.io",
+  "rpc": [
+    "https://mainnet.optimism.io",
+    "https://optimism-rpc.publicnode.com",
+    "https://optimism.drpc.org"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "symbol": "IMX",
+  "name": "Immutable",
+  "decimals": 18,
+  "kind": "native",
+  "description": "The currency of Immutable. It pays the network fees there."
+}

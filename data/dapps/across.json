@@ -1,0 +1,32 @@
+{
+  "name": "Across",
+  "category": "bridge",
+  "description": "Moves tokens between networks, usually in seconds: someone pays you there first and is paid back later.",
+  "url": "https://across.to",
+  "domains": [
+    "across.to"
+  ],
+  "oldDomains": [
+    "app.across.to"
+  ],
+  "networks": [
+    "ethereum",
+    "bnb",
+    "polygon",
+    "arbitrum",
+    "megaeth",
+    "optimism",
+    "avalanche",
+    "zksync",
+    "base",
+    "linea",
+    "world-chain",
+    "ink",
+    "unichain",
+    "hyperevm",
+    "plasma",
+    "monad",
+    "robinhood",
+    "arc"
+  ]
+}

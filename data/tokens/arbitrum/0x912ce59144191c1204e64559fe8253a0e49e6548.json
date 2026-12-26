@@ -1,0 +1,9 @@
+{
+  "symbol": "ARB",
+  "name": "Arbitrum",
+  "decimals": 18,
+  "kind": "issued",
+  "by": "Arbitrum Foundation",
+  "description": "The token that votes on Arbitrum's decisions.",
+  "website": "https://arbitrum.foundation"
+}

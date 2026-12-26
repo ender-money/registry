@@ -1,0 +1,12 @@
+{
+  "chainId": 30,
+  "name": "Rootstock",
+  "shortName": "Rootstock",
+  "explorer": "https://explorer.rootstock.io",
+  "description": "A network tied to Bitcoin, open since 2018. Bitcoin miners help to secure it. Fees are paid in RBTC, which stands for bitcoin.",
+  "website": "https://rootstock.io",
+  "rpc": [
+    "https://public-node.rsk.co",
+    "https://rootstock.drpc.org"
+  ]
+}

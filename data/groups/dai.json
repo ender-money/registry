@@ -1,0 +1,7 @@
+{
+  "name": "Dai",
+  "symbol": "DAI",
+  "description": "A stablecoin that follows the US dollar, backed by assets locked in the Sky protocol (formerly MakerDAO).",
+  "website": "https://sky.money",
+  "about": "Dai is made on Ethereum. On the other networks it came over a bridge, so it also depends on that bridge. USDS is a newer stablecoin from Sky and is a different token."
+}

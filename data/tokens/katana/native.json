@@ -1,0 +1,7 @@
+{
+  "symbol": "ETH",
+  "name": "Ether",
+  "decimals": 18,
+  "kind": "native",
+  "group": "ether"
+}

@@ -1,0 +1,8 @@
+{
+  "symbol": "DAI",
+  "name": "Dai Stablecoin",
+  "decimals": 18,
+  "kind": "bridged",
+  "by": "Arbitrum's bridge",
+  "group": "dai"
+}

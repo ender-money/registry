@@ -1,0 +1,13 @@
+{
+  "chainId": 25,
+  "name": "Cronos",
+  "shortName": "Cronos",
+  "explorer": "https://explorer.cronos.com",
+  "description": "A network of its own that the exchange Crypto.com started in 2021. Fees are paid in CRO.",
+  "website": "https://cronos.com",
+  "rpc": [
+    "https://evm.cronos.com",
+    "https://cronos-evm-rpc.publicnode.com",
+    "https://cronos.drpc.org"
+  ]
+}

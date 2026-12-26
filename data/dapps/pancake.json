@@ -1,0 +1,21 @@
+{
+  "name": "Pancake",
+  "category": "swap",
+  "description": "An exchange, mainly on BNB Smart Chain, once called PancakeSwap. Swap tokens, or fund a pool and earn a part of its fees.",
+  "url": "https://pancake.xyz",
+  "domains": [
+    "pancake.xyz"
+  ],
+  "oldDomains": [
+    "pancakeswap.finance"
+  ],
+  "networks": [
+    "bnb",
+    "ethereum",
+    "arbitrum",
+    "base",
+    "robinhood",
+    "monad",
+    "linea"
+  ]
+}

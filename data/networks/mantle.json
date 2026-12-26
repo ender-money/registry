@@ -1,0 +1,13 @@
+{
+  "chainId": 5000,
+  "name": "Mantle",
+  "shortName": "Mantle",
+  "explorer": "https://mantlescan.xyz",
+  "description": "A layer 2 network, open since 2023. It records its payments on Ethereum. Fees are paid in MNT.",
+  "website": "https://www.mantle.xyz",
+  "rpc": [
+    "https://rpc.mantle.xyz",
+    "https://mantle-rpc.publicnode.com",
+    "https://public.1rpc.io/mantle"
+  ]
+}

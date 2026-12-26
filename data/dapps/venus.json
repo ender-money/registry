@@ -1,0 +1,17 @@
+{
+  "name": "Venus",
+  "category": "lend",
+  "description": "Lend and borrow, mainly on BNB Smart Chain.",
+  "url": "https://venus.io",
+  "domains": [
+    "venus.io"
+  ],
+  "oldDomains": [
+    "app.venus.io"
+  ],
+  "networks": [
+    "bnb",
+    "ethereum",
+    "arbitrum"
+  ]
+}

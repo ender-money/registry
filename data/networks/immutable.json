@@ -1,0 +1,12 @@
+{
+  "chainId": 13371,
+  "name": "Immutable zkEVM",
+  "shortName": "Immutable",
+  "explorer": "https://explorer.immutable.com",
+  "description": "A network made for games, tied to Ethereum by its bridge. Fees are paid in IMX.",
+  "website": "https://www.immutable.com",
+  "rpc": [
+    "https://rpc.immutable.com",
+    "https://immutable-zkevm.drpc.org"
+  ]
+}

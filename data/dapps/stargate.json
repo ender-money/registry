@@ -1,0 +1,33 @@
+{
+  "name": "Stargate",
+  "category": "bridge",
+  "description": "Moves tokens between networks. It uses LayerZero to carry the messages.",
+  "url": "https://stargate.finance",
+  "domains": [
+    "stargate.finance"
+  ],
+  "networks": [
+    "ethereum",
+    "bnb",
+    "polygon",
+    "arbitrum",
+    "base",
+    "flare",
+    "citrea",
+    "hyperevm",
+    "stable",
+    "fraxtal",
+    "plasma",
+    "avalanche",
+    "mantle",
+    "sei",
+    "linea",
+    "soneium",
+    "celo",
+    "robinhood",
+    "katana",
+    "cronos",
+    "sonic",
+    "unichain"
+  ]
+}

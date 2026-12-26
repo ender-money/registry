@@ -1,0 +1,18 @@
+{
+  "name": "Sushi",
+  "category": "swap",
+  "description": "Swap tokens on many networks, or fund a pool and earn a part of its fees.",
+  "url": "https://www.sushi.com",
+  "domains": [
+    "www.sushi.com"
+  ],
+  "networks": [
+    "ethereum",
+    "bnb",
+    "polygon",
+    "arbitrum",
+    "katana",
+    "base",
+    "robinhood"
+  ]
+}

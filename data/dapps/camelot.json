@@ -1,0 +1,12 @@
+{
+  "name": "Camelot",
+  "category": "swap",
+  "description": "An exchange made for Arbitrum. Swap tokens, or fund a pool and earn a part of its fees.",
+  "url": "https://app.camelot.exchange",
+  "domains": [
+    "app.camelot.exchange"
+  ],
+  "networks": [
+    "arbitrum"
+  ]
+}

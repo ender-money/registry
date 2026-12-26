@@ -1,0 +1,30 @@
+{
+  "name": "Uniswap",
+  "category": "swap",
+  "description": "Swap tokens from pools that other people fund, or fund a pool and earn a part of its fees.",
+  "url": "https://app.uniswap.org",
+  "domains": [
+    "app.uniswap.org"
+  ],
+  "networks": [
+    "ethereum",
+    "bnb",
+    "polygon",
+    "arbitrum",
+    "base",
+    "robinhood",
+    "monad",
+    "ink",
+    "avalanche",
+    "arc",
+    "unichain",
+    "plasma",
+    "celo",
+    "soneium",
+    "world-chain",
+    "linea",
+    "etherlink",
+    "mantle",
+    "sei"
+  ]
+}

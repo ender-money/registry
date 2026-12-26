@@ -1,0 +1,38 @@
+{
+  "name": "Safe",
+  "category": "tools",
+  "description": "An account that several people control: a payment needs as many signatures as you choose.",
+  "url": "https://app.safe.global",
+  "domains": [
+    "app.safe.global"
+  ],
+  "networks": [
+    "ethereum",
+    "bnb",
+    "polygon",
+    "arbitrum",
+    "sepolia",
+    "base",
+    "gnosis",
+    "optimism",
+    "celo",
+    "arc",
+    "fluent",
+    "hyperevm",
+    "ink",
+    "katana",
+    "linea",
+    "megaeth",
+    "monad",
+    "pharos",
+    "plasma",
+    "robinhood",
+    "sonic",
+    "stable",
+    "unichain",
+    "zksync",
+    "avalanche",
+    "mantle",
+    "world-chain"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "chainId": 252,
+  "name": "Fraxtal",
+  "shortName": "Fraxtal",
+  "explorer": "https://fraxscan.com",
+  "description": "A layer 2 network from Frax, open since 2024. It records its payments on Ethereum. Fees are paid in FRAX.",
+  "website": "https://frax.com",
+  "rpc": [
+    "https://rpc.frax.com",
+    "https://fraxtal-rpc.publicnode.com",
+    "https://fraxtal.drpc.org"
+  ]
+}

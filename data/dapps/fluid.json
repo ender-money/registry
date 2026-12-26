@@ -1,0 +1,16 @@
+{
+  "name": "Fluid",
+  "category": "lend",
+  "description": "Lending, borrowing and swaps that share one pool of tokens.",
+  "url": "https://fluid.io",
+  "domains": [
+    "fluid.io"
+  ],
+  "networks": [
+    "ethereum",
+    "polygon",
+    "arbitrum",
+    "plasma",
+    "base"
+  ]
+}
