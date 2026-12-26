@@ -1,0 +1,7 @@
+{
+  "symbol": "WMNT",
+  "name": "Wrapped MNT",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "mantle"
+}

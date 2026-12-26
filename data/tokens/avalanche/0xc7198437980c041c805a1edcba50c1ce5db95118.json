@@ -1,0 +1,8 @@
+{
+  "symbol": "USDT.e",
+  "name": "Tether USD (bridged)",
+  "decimals": 6,
+  "kind": "bridged",
+  "by": "Avalanche's bridge",
+  "group": "tether"
+}

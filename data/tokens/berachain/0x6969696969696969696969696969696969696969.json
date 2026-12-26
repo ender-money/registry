@@ -1,0 +1,7 @@
+{
+  "symbol": "WBERA",
+  "name": "Wrapped BERA",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "berachain"
+}

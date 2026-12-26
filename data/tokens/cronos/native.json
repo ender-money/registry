@@ -3,5 +3,5 @@
   "name": "Cronos",
   "decimals": 18,
   "kind": "native",
-  "description": "The currency of Cronos. It pays the network fees there."
+  "group": "cronos"
 }

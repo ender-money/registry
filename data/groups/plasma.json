@@ -1,0 +1,7 @@
+{
+  "name": "Plasma",
+  "symbol": "XPL",
+  "description": "The currency of Plasma. It pays the network fees there.",
+  "website": "https://www.plasma.org",
+  "about": "WXPL is XPL in the form of a token, for apps that work only with tokens. Its contract swaps one for the other, one for one."
+}

@@ -1,0 +1,8 @@
+{
+  "symbol": "USDC",
+  "name": "USD Coin",
+  "decimals": 6,
+  "kind": "bridged",
+  "by": "Ronin's bridge",
+  "group": "usd-coin"
+}

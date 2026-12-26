@@ -1,0 +1,7 @@
+{
+  "symbol": "WRBTC",
+  "name": "Wrapped RBTC",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "bitcoin"
+}

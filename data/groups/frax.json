@@ -1,0 +1,7 @@
+{
+  "name": "Frax",
+  "symbol": "FRAX",
+  "description": "The currency of Fraxtal, once called FXS. Its price moves: it is not the dollar stablecoin that had the name FRAX before.",
+  "website": "https://frax.com",
+  "about": "WFRAX is FRAX in the form of a token, for apps that work only with tokens. Its contract swaps one for the other, one for one."
+}

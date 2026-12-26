@@ -1,0 +1,7 @@
+{
+  "symbol": "WXTZ",
+  "name": "Wrapped XTZ",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "tezos"
+}

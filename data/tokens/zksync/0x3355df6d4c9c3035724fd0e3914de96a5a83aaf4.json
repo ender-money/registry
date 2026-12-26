@@ -1,0 +1,8 @@
+{
+  "symbol": "USDC.e",
+  "name": "USD Coin (bridged)",
+  "decimals": 6,
+  "kind": "bridged",
+  "by": "ZKsync's bridge",
+  "group": "usd-coin"
+}

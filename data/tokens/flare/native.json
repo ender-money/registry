@@ -3,5 +3,5 @@
   "name": "Flare",
   "decimals": 18,
   "kind": "native",
-  "description": "The currency of Flare. It pays the network fees there."
+  "group": "flare"
 }

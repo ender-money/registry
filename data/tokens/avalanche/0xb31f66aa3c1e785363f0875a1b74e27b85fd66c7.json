@@ -1,0 +1,7 @@
+{
+  "symbol": "WAVAX",
+  "name": "Wrapped AVAX",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "avalanche"
+}

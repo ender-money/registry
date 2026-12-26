@@ -1,0 +1,7 @@
+{
+  "symbol": "WXDAI",
+  "name": "Wrapped xDAI",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "xdai"
+}

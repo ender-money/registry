@@ -1,0 +1,7 @@
+{
+  "name": "Cronos",
+  "symbol": "CRO",
+  "description": "The currency of Cronos. It pays the network fees there.",
+  "website": "https://cronos.com",
+  "about": "WCRO is CRO in the form of a token, for apps that work only with tokens. Its contract swaps one for the other, one for one."
+}

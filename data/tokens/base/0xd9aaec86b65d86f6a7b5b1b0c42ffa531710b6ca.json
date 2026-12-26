@@ -1,0 +1,8 @@
+{
+  "symbol": "USDbC",
+  "name": "USD Coin (bridged)",
+  "decimals": 6,
+  "kind": "bridged",
+  "by": "Base's bridge",
+  "group": "usd-coin"
+}

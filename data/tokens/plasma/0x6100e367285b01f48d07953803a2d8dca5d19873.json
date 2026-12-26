@@ -1,0 +1,7 @@
+{
+  "symbol": "WXPL",
+  "name": "Wrapped XPL",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "plasma"
+}

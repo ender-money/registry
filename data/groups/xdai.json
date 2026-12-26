@@ -1,0 +1,7 @@
+{
+  "name": "xDAI",
+  "symbol": "xDAI",
+  "description": "The currency of Gnosis Chain. It follows the US dollar: a bridge makes it from dollar stablecoins that it locks on Ethereum. It pays the network fees.",
+  "website": "https://docs.gnosis.io",
+  "about": "WXDAI is xDAI in the form of a token, for apps that work only with tokens. Its contract swaps one for the other, one for one."
+}

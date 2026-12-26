@@ -1,0 +1,8 @@
+{
+  "symbol": "USDC",
+  "name": "USD Coin",
+  "decimals": 6,
+  "kind": "issued",
+  "by": "Circle",
+  "group": "usd-coin"
+}

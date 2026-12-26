@@ -3,5 +3,5 @@
   "symbol": "USDT",
   "description": "A stablecoin that follows the US dollar. Tether issues the original.",
   "website": "https://tether.to",
-  "about": "Tether issues USDT on Ethereum. USDT0, on Arbitrum, Polygon and Stable, stands for USDT that is locked on Ethereum. On BNB Smart Chain, USDT is Binance's version."
+  "about": "Tether issues USDT on Ethereum, Avalanche and Celo. USDT0 stands for USDT that is locked on Ethereum, and moves between many networks. Other versions came over the bridge of their network. On BNB Smart Chain, USDT is Binance's version. Each token here says who is behind it."
 }

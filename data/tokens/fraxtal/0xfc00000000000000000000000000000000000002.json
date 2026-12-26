@@ -1,0 +1,7 @@
+{
+  "symbol": "WFRAX",
+  "name": "Wrapped FRAX",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "frax"
+}

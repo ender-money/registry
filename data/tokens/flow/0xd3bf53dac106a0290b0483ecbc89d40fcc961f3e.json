@@ -1,0 +1,7 @@
+{
+  "symbol": "WFLOW",
+  "name": "Wrapped FLOW",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "flow"
+}

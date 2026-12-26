@@ -1,0 +1,8 @@
+{
+  "symbol": "WBTC",
+  "name": "Wrapped BTC",
+  "decimals": 8,
+  "kind": "bridged",
+  "by": "WBTC's bridge",
+  "group": "bitcoin"
+}

@@ -1,0 +1,8 @@
+{
+  "symbol": "WBTC.e",
+  "name": "Wrapped BTC",
+  "decimals": 8,
+  "kind": "bridged",
+  "by": "Avalanche's bridge",
+  "group": "bitcoin"
+}

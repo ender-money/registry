@@ -1,0 +1,7 @@
+{
+  "symbol": "wS",
+  "name": "Wrapped S",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "sonic"
+}

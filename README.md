@@ -45,6 +45,8 @@ The wallet shows a group as one row and adds up the amounts, so:
 
 A token does not need a group.
 
+On some networks, the currency has a contract address too: USDC on Arc, USDT0 on Stable and CELO on Celo. It is the same money as `native.json`, so do not add that address: a wallet would count it twice.
+
 ### Network
 
 `chainId`, `name`, `shortName`, `description`, `website`, `explorer` and `rpc`, all required, and `testnet` for a test network. The checks read the contracts through `rpc`.
