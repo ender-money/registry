@@ -1,0 +1,12 @@
+{
+  "chainId": 2020,
+  "name": "Ronin",
+  "shortName": "Ronin",
+  "explorer": "https://app.roninchain.com",
+  "description": "A network for games, from the makers of Axie Infinity. It opened in 2021, and became a layer 2 network on Ethereum in May 2026. Fees are paid in RON.",
+  "website": "https://www.roninchain.com",
+  "rpc": [
+    "https://api.roninchain.com/rpc",
+    "https://ronin.gateway.tenderly.co"
+  ]
+}

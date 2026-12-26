@@ -1,0 +1,13 @@
+{
+  "chainId": 8453,
+  "name": "Base",
+  "shortName": "Base",
+  "explorer": "https://basescan.org",
+  "description": "A layer 2 network from the exchange Coinbase, open since 2023. It records its payments on Ethereum. Fees are paid in ETH.",
+  "website": "https://www.base.org",
+  "rpc": [
+    "https://mainnet.base.org",
+    "https://base-rpc.publicnode.com",
+    "https://base.drpc.org"
+  ]
+}

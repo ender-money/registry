@@ -1,0 +1,7 @@
+{
+  "symbol": "USDT0",
+  "name": "USDT0",
+  "decimals": 18,
+  "kind": "native",
+  "group": "tether"
+}

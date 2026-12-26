@@ -1,7 +1,7 @@
 {
   "name": "Bitcoin",
   "symbol": "BTC",
-  "description": "The first cryptocurrency. It lives on its own network, so on other networks a token stands for it, backed by bitcoin that a company holds.",
+  "description": "The first cryptocurrency. It lives on its own network, so on other networks a token stands for it, backed by bitcoin that someone else holds.",
   "website": "https://bitcoin.org",
-  "about": "WBTC is backed by bitcoin that BitGo and BiT Global keep. BTCB is backed by bitcoin that Binance keeps. Both follow bitcoin's price, but each depends on the company that holds the bitcoin."
+  "about": "WBTC is backed by bitcoin that BitGo and BiT Global keep, and BTCB by bitcoin that Binance keeps. RBTC (Rootstock) and cBTC (Citrea) stand for bitcoin that the bridges of those networks lock. All follow bitcoin's price, but each depends on whoever holds the bitcoin."
 }

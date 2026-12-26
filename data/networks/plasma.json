@@ -1,0 +1,12 @@
+{
+  "chainId": 9745,
+  "name": "Plasma",
+  "shortName": "Plasma",
+  "explorer": "https://plasmascan.to",
+  "description": "A network of its own made for payments in stablecoins, open since 2025. Fees are paid in XPL.",
+  "website": "https://www.plasma.org",
+  "rpc": [
+    "https://rpc.plasma.to",
+    "https://plasma-mainnet.gateway.tatum.io"
+  ]
+}

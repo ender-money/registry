@@ -10,6 +10,16 @@
     "ethereum",
     "bnb",
     "polygon",
-    "arbitrum"
+    "arbitrum",
+    "base",
+    "plasma",
+    "avalanche",
+    "monad",
+    "arc",
+    "mantle",
+    "megaeth",
+    "linea",
+    "celo",
+    "sonic"
   ]
 }

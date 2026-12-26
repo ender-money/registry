@@ -1,0 +1,13 @@
+{
+  "chainId": 57073,
+  "name": "Ink",
+  "shortName": "Ink",
+  "explorer": "https://explorer.inkonchain.com",
+  "description": "A layer 2 network from the exchange Kraken, open since 2024. It records its payments on Ethereum. Fees are paid in ETH.",
+  "website": "https://inkonchain.com",
+  "rpc": [
+    "https://rpc-gel.inkonchain.com",
+    "https://ink-rpc.publicnode.com",
+    "https://ink.drpc.org"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "chainId": 4114,
+  "name": "Citrea",
+  "shortName": "Citrea",
+  "explorer": "https://explorer.mainnet.citrea.xyz",
+  "description": "A layer 2 network, open since 2026. It records its payments on Bitcoin, not on Ethereum. Fees are paid in cBTC, which stands for bitcoin.",
+  "website": "https://citrea.xyz",
+  "rpc": [
+    "https://rpc.mainnet.citrea.xyz"
+  ]
+}

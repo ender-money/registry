@@ -7,6 +7,7 @@
     "app.gmx.io"
   ],
   "networks": [
-    "arbitrum"
+    "arbitrum",
+    "avalanche"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "chainId": 143,
+  "name": "Monad",
+  "shortName": "Monad",
+  "explorer": "https://monadscan.com",
+  "description": "A network of its own, open since 2025. It runs many payments at the same time, so it is fast. Fees are paid in MON.",
+  "website": "https://monad.xyz",
+  "rpc": [
+    "https://rpc.monad.xyz",
+    "https://monad-mainnet.drpc.org",
+    "https://rpc1.monad.xyz"
+  ]
+}

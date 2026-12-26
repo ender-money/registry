@@ -1,0 +1,13 @@
+{
+  "chainId": 146,
+  "name": "Sonic",
+  "shortName": "Sonic",
+  "explorer": "https://sonicscan.org",
+  "description": "A network of its own, open since 2024. It replaced Fantom. Fees are paid in S.",
+  "website": "https://www.soniclabs.com",
+  "rpc": [
+    "https://rpc.soniclabs.com",
+    "https://sonic-rpc.publicnode.com",
+    "https://sonic.drpc.org"
+  ]
+}

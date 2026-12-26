@@ -1,0 +1,12 @@
+{
+  "chainId": 42793,
+  "name": "Etherlink",
+  "shortName": "Etherlink",
+  "explorer": "https://explorer.etherlink.com",
+  "description": "A layer 2 network, open since 2024. It records its payments on Tezos, not on Ethereum. Fees are paid in XTZ.",
+  "website": "https://www.etherlink.com",
+  "rpc": [
+    "https://node.mainnet.etherlink.com",
+    "https://42793.rpc.thirdweb.com"
+  ]
+}

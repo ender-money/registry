@@ -1,0 +1,7 @@
+{
+  "symbol": "XTZ",
+  "name": "Tez",
+  "decimals": 18,
+  "kind": "native",
+  "description": "The currency of Tezos. On Etherlink it pays the network fees."
+}

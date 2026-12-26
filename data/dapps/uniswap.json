@@ -10,6 +10,21 @@
     "ethereum",
     "bnb",
     "polygon",
-    "arbitrum"
+    "arbitrum",
+    "base",
+    "robinhood",
+    "monad",
+    "ink",
+    "avalanche",
+    "arc",
+    "unichain",
+    "plasma",
+    "celo",
+    "soneium",
+    "world-chain",
+    "linea",
+    "etherlink",
+    "mantle",
+    "sei"
   ]
 }

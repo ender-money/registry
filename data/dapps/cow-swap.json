@@ -11,6 +11,11 @@
     "bnb",
     "polygon",
     "arbitrum",
-    "sepolia"
+    "sepolia",
+    "base",
+    "gnosis",
+    "avalanche",
+    "ink",
+    "plasma"
   ]
 }

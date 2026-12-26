@@ -12,6 +12,8 @@
   "networks": [
     "ethereum",
     "polygon",
-    "arbitrum"
+    "arbitrum",
+    "base",
+    "unichain"
   ]
 }

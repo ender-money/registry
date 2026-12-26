@@ -1,0 +1,13 @@
+{
+  "chainId": 80094,
+  "name": "Berachain",
+  "shortName": "Berachain",
+  "explorer": "https://berascan.com",
+  "description": "A network of its own, open since 2025. People who fund its apps help to secure it. Fees are paid in BERA.",
+  "website": "https://www.berachain.com",
+  "rpc": [
+    "https://rpc.berachain.com",
+    "https://berachain-rpc.publicnode.com",
+    "https://berachain.drpc.org"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "chainId": 324,
+  "name": "ZKsync Era",
+  "shortName": "ZKsync",
+  "explorer": "https://explorer.zksync.io",
+  "description": "A layer 2 network, open since 2023. It proves to Ethereum with mathematics that its payments are right. Fees are paid in ETH.",
+  "website": "https://www.zksync.io",
+  "rpc": [
+    "https://mainnet.era.zksync.io",
+    "https://zksync.drpc.org",
+    "https://public.1rpc.io/zksync2-era"
+  ]
+}

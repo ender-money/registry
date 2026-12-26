@@ -9,6 +9,8 @@
   "networks": [
     "ethereum",
     "polygon",
-    "arbitrum"
+    "arbitrum",
+    "katana",
+    "base"
   ]
 }

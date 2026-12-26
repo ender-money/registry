@@ -1,0 +1,12 @@
+{
+  "chainId": 1329,
+  "name": "Sei",
+  "shortName": "Sei",
+  "explorer": "https://seiscan.io",
+  "description": "A network of its own made for trading, open since 2023. Fees are paid in SEI.",
+  "website": "https://www.sei.io",
+  "rpc": [
+    "https://evm-rpc.sei-apis.com",
+    "https://sei.drpc.org"
+  ]
+}

@@ -9,6 +9,14 @@
   "networks": [
     "ethereum",
     "bnb",
-    "arbitrum"
+    "arbitrum",
+    "monad",
+    "base",
+    "avalanche",
+    "plasma",
+    "unichain",
+    "hyperevm",
+    "sonic",
+    "linea"
   ]
 }

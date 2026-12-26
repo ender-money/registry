@@ -1,0 +1,13 @@
+{
+  "chainId": 5042,
+  "name": "Arc",
+  "shortName": "Arc",
+  "explorer": "https://explorer.arc.io",
+  "description": "A network of its own from Circle, the company behind USDC, open since September 2026. Fees are paid in USDC.",
+  "website": "https://www.arc.io",
+  "rpc": [
+    "https://rpc.mainnet.arc.io",
+    "https://rpc.drpc.mainnet.arc.io",
+    "https://rpc.quicknode.mainnet.arc.io"
+  ]
+}

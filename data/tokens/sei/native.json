@@ -1,0 +1,7 @@
+{
+  "symbol": "SEI",
+  "name": "Sei",
+  "decimals": 18,
+  "kind": "native",
+  "description": "The currency of Sei. It pays the network fees there."
+}

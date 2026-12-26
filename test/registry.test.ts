@@ -53,7 +53,7 @@ test('a dapp has full domains that no other dapp has', () => {
   expect(faultsAfter(edit(at, { url: 'https://app.uniswap.org:8443' }))).toContain('"domains" must have the host of "url"');
   expect(faultsAfter(edit(at, { domains: ['app.uniswap.org', 'app.aave.com'] }))).toContain('dapps/aave.json has the domain app.aave.com too');
   expect(faultsAfter(edit(at, { oldDomains: ['app.uniswap.org'] }))).toContain('has the domain app.uniswap.org too');
-  expect(faultsAfter(edit(at, { networks: ['base'] }))).toContain('there is no network "base"');
+  expect(faultsAfter(edit(at, { networks: ['nowhere'] }))).toContain('there is no network "nowhere"');
   expect(faultsAfter(edit(at, { category: 'dex' }))).toContain('"category" must be');
   expect(faultsAfter((dir) => rmSync(join(dir, 'dapps/uniswap.svg')))).toContain('there is no icon');
 });

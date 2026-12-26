@@ -1,0 +1,7 @@
+{
+  "symbol": "HBAR",
+  "name": "Hedera",
+  "decimals": 18,
+  "kind": "native",
+  "description": "The currency of Hedera. It pays the network fees there."
+}

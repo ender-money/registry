@@ -12,6 +12,10 @@
   "networks": [
     "bnb",
     "ethereum",
-    "arbitrum"
+    "arbitrum",
+    "base",
+    "robinhood",
+    "monad",
+    "linea"
   ]
 }

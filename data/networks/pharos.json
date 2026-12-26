@@ -1,0 +1,12 @@
+{
+  "chainId": 1672,
+  "name": "Pharos",
+  "shortName": "Pharos",
+  "explorer": "https://www.pharosscan.xyz",
+  "description": "A network of its own, open since April 2026 and made for tokens that stand for real things, such as bonds. Fees are paid in PROS.",
+  "website": "https://www.pharos.xyz",
+  "rpc": [
+    "https://rpc.pharos.xyz",
+    "https://pharos.drpc.org"
+  ]
+}

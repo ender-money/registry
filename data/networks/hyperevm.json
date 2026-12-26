@@ -1,0 +1,12 @@
+{
+  "chainId": 999,
+  "name": "HyperEVM",
+  "shortName": "HyperEVM",
+  "explorer": "https://hyperevmscan.io",
+  "description": "The part of Hyperliquid, a network made for trading, that runs other apps. Open since 2025. Fees are paid in HYPE.",
+  "website": "https://hyperfoundation.org",
+  "rpc": [
+    "https://rpc.hyperliquid.xyz/evm",
+    "https://hyperliquid.drpc.org"
+  ]
+}

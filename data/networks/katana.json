@@ -1,0 +1,13 @@
+{
+  "chainId": 747474,
+  "name": "Katana",
+  "shortName": "Katana",
+  "explorer": "https://katanascan.com",
+  "description": "A layer 2 network made for trading and lending, open since 2025. It records its payments on Ethereum. Fees are paid in ETH.",
+  "website": "https://katana.network",
+  "rpc": [
+    "https://rpc.katana.network",
+    "https://katana.drpc.org",
+    "https://rpc.katanarpc.com"
+  ]
+}

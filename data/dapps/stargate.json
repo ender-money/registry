@@ -10,6 +10,24 @@
     "ethereum",
     "bnb",
     "polygon",
-    "arbitrum"
+    "arbitrum",
+    "base",
+    "flare",
+    "citrea",
+    "hyperevm",
+    "stable",
+    "fraxtal",
+    "plasma",
+    "avalanche",
+    "mantle",
+    "sei",
+    "linea",
+    "soneium",
+    "celo",
+    "robinhood",
+    "katana",
+    "cronos",
+    "sonic",
+    "unichain"
   ]
 }

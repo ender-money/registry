@@ -1,0 +1,12 @@
+{
+  "chainId": 42220,
+  "name": "Celo",
+  "shortName": "Celo",
+  "explorer": "https://celoscan.io",
+  "description": "Made for payments from a phone. It opened in 2020 as a network of its own, and became a layer 2 network on Ethereum in 2025. Fees are paid in CELO, or in some stablecoins.",
+  "website": "https://celo.org",
+  "rpc": [
+    "https://forno.celo.org",
+    "https://celo-json-rpc.stakely.io"
+  ]
+}

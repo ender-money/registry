@@ -8,7 +8,7 @@ The files here are the source. The Ender wallet carries a copy of one version, s
 
 ```text
 data/                      everything that you can add to or change
-  networks/<id>.json       a network: ethereum, bnb, polygon, arbitrum, sepolia
+  networks/<id>.json       a network, such as networks/arbitrum.json
   tokens/<network>/<contract>.json
                            a token on that network; native.json is its own currency
   groups/<id>.json         tokens that are versions of one asset
@@ -48,6 +48,8 @@ A token does not need a group.
 ### Network
 
 `chainId`, `name`, `shortName`, `description`, `website`, `explorer` and `rpc`, all required, and `testnet` for a test network. The checks read the contracts through `rpc`.
+
+The first list (2026-12-26) has the networks with $5 million or more in their apps, by [DefiLlama](https://defillama.com/chains), that answer, that have announced no end that we know of, and that have an icon we can use. A network here is not always one that the Ender wallet works with.
 
 ### Dapp
 

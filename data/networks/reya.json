@@ -1,0 +1,12 @@
+{
+  "chainId": 1729,
+  "name": "Reya Network",
+  "shortName": "Reya",
+  "explorer": "https://explorer.reya.network",
+  "description": "A network made for one exchange, Reya, open since 2024. Fees are paid in ETH.",
+  "website": "https://reya.xyz",
+  "rpc": [
+    "https://rpc.reya.network",
+    "https://1729.rpc.thirdweb.com"
+  ]
+}

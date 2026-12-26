@@ -1,0 +1,7 @@
+{
+  "symbol": "USDC",
+  "name": "USD Coin",
+  "decimals": 18,
+  "kind": "native",
+  "group": "usd-coin"
+}

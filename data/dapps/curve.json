@@ -13,6 +13,15 @@
     "ethereum",
     "bnb",
     "polygon",
-    "arbitrum"
+    "arbitrum",
+    "etherlink",
+    "fraxtal",
+    "base",
+    "plasma",
+    "monad",
+    "avalanche",
+    "hyperevm",
+    "celo",
+    "sonic"
   ]
 }

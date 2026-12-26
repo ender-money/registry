@@ -1,0 +1,12 @@
+{
+  "chainId": 747,
+  "name": "Flow EVM",
+  "shortName": "Flow",
+  "explorer": "https://evm.flow.com",
+  "description": "The part of the Flow network that runs apps made for Ethereum, open since 2024. Fees are paid in FLOW.",
+  "website": "https://flow.com",
+  "rpc": [
+    "https://mainnet.evm.nodes.onflow.org",
+    "https://747.rpc.thirdweb.com"
+  ]
+}

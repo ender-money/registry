@@ -1,0 +1,13 @@
+{
+  "chainId": 100,
+  "name": "Gnosis Chain",
+  "shortName": "Gnosis",
+  "explorer": "https://gnosisscan.io",
+  "description": "A network of its own, open since 2018, first as xDai. Fees are paid in xDAI, which follows the US dollar.",
+  "website": "https://docs.gnosis.io",
+  "rpc": [
+    "https://rpc.gnosischain.com",
+    "https://gnosis-rpc.publicnode.com",
+    "https://gnosis.drpc.org"
+  ]
+}

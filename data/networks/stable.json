@@ -1,0 +1,12 @@
+{
+  "chainId": 988,
+  "name": "Stable",
+  "shortName": "Stable",
+  "explorer": "https://stablescan.xyz",
+  "description": "A network of its own made for payments in USDT, open since 2025. Fees are paid in USDT0.",
+  "website": "https://www.stable.xyz",
+  "rpc": [
+    "https://rpc.stable.xyz",
+    "https://stable-mainnet.rpc.sentio.xyz"
+  ]
+}

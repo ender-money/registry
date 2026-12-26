@@ -10,6 +10,9 @@
     "ethereum",
     "bnb",
     "polygon",
-    "arbitrum"
+    "arbitrum",
+    "katana",
+    "base",
+    "robinhood"
   ]
 }

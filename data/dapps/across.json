@@ -13,6 +13,20 @@
     "ethereum",
     "bnb",
     "polygon",
-    "arbitrum"
+    "arbitrum",
+    "megaeth",
+    "optimism",
+    "avalanche",
+    "zksync",
+    "base",
+    "linea",
+    "world-chain",
+    "ink",
+    "unichain",
+    "hyperevm",
+    "plasma",
+    "monad",
+    "robinhood",
+    "arc"
   ]
 }

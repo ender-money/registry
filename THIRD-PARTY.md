@@ -28,4 +28,8 @@ SOFTWARE.
 
 The icons of Morpho, Jumper and Spark (`data/dapps/`) are drawn from the icons of their own websites, and no licence is given for them here.
 
+The icon of Pharos is the web3icons drawing with a plain background.
+
+The chain IDs, currencies, explorers and most RPC addresses of the networks were read from [ethereum-lists/chains](https://github.com/ethereum-lists/chains) (MIT, chainid.network) and [Chainlist](https://chainlist.org), and then tested.
+
 The licence covers the drawings from web3icons. The logos are trademarks of their owners. To have yours changed or removed, open an issue.

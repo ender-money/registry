@@ -1,0 +1,13 @@
+{
+  "chainId": 59144,
+  "name": "Linea",
+  "shortName": "Linea",
+  "explorer": "https://lineascan.build",
+  "description": "A layer 2 network from Consensys, the company behind MetaMask, open since 2023. It records its payments on Ethereum. Fees are paid in ETH.",
+  "website": "https://linea.build",
+  "rpc": [
+    "https://rpc.linea.build",
+    "https://linea-rpc.publicnode.com",
+    "https://linea.drpc.org"
+  ]
+}

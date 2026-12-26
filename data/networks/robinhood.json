@@ -1,0 +1,13 @@
+{
+  "chainId": 4663,
+  "name": "Robinhood Chain",
+  "shortName": "Robinhood",
+  "explorer": "https://robinhoodchain.blockscout.com",
+  "description": "A layer 2 network from the broker Robinhood, open since July 2026 and made for tokens that follow stocks. It records its payments on Ethereum. Fees are paid in ETH.",
+  "website": "https://docs.robinhood.com/chain",
+  "rpc": [
+    "https://rpc.mainnet.chain.robinhood.com",
+    "https://robinhood-rpc.publicnode.com",
+    "https://robinhood.drpc.org"
+  ]
+}

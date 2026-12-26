@@ -1,0 +1,7 @@
+{
+  "symbol": "cBTC",
+  "name": "Citrea Bitcoin",
+  "decimals": 18,
+  "kind": "native",
+  "group": "bitcoin"
+}

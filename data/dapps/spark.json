@@ -11,6 +11,8 @@
   ],
   "networks": [
     "ethereum",
-    "arbitrum"
+    "arbitrum",
+    "robinhood",
+    "base"
   ]
 }

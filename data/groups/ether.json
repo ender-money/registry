@@ -1,7 +1,7 @@
 {
   "name": "Ether",
   "symbol": "ETH",
-  "description": "The currency of Ethereum. It pays the network fees on Ethereum and on Arbitrum.",
+  "description": "The currency of Ethereum. It pays the network fees there, and on most of the networks that are built on it.",
   "website": "https://ethereum.org",
-  "about": "WETH is ether in the form of a token, for apps that work only with tokens. On Ethereum and Arbitrum its contract swaps one for the other, one for one. On Polygon and BNB Smart Chain, ether came over a bridge and also depends on that bridge."
+  "about": "WETH is ether in the form of a token, for apps that work only with tokens. On Ethereum and Arbitrum its contract swaps one for the other, one for one. On other networks, ether came over a bridge and also depends on that bridge. Layer 2 networks such as Base and Arbitrum have a bridge of their own."
 }

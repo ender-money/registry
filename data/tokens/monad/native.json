@@ -1,0 +1,7 @@
+{
+  "symbol": "MON",
+  "name": "Monad",
+  "decimals": 18,
+  "kind": "native",
+  "description": "The currency of Monad. It pays the network fees there."
+}

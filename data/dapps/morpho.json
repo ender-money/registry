@@ -9,6 +9,21 @@
   "networks": [
     "ethereum",
     "polygon",
-    "arbitrum"
+    "arbitrum",
+    "base",
+    "robinhood",
+    "stable",
+    "arc",
+    "hyperevm",
+    "pharos",
+    "monad",
+    "flare",
+    "world-chain",
+    "katana",
+    "citrea",
+    "etherlink",
+    "unichain",
+    "megaeth",
+    "celo"
   ]
 }
