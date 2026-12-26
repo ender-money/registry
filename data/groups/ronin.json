@@ -1,0 +1,7 @@
+{
+  "name": "Ronin",
+  "symbol": "RON",
+  "description": "The currency of Ronin. It pays the network fees there.",
+  "website": "https://www.roninchain.com",
+  "about": "WRON is RON in the form of a token, for apps that work only with tokens. Its contract swaps one for the other, one for one."
+}

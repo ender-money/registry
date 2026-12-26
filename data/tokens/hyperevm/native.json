@@ -3,5 +3,5 @@
   "name": "Hyperliquid",
   "decimals": 18,
   "kind": "native",
-  "description": "The currency of Hyperliquid. It pays the network fees on HyperEVM."
+  "group": "hyperliquid"
 }

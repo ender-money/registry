@@ -3,5 +3,5 @@
   "name": "Frax",
   "decimals": 18,
   "kind": "native",
-  "description": "The currency of Fraxtal, once called FXS. Its price moves: it is not the dollar stablecoin that had the name FRAX before."
+  "group": "frax"
 }

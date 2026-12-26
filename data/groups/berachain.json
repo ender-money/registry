@@ -1,0 +1,7 @@
+{
+  "name": "Berachain",
+  "symbol": "BERA",
+  "description": "The currency of Berachain. It pays the network fees there.",
+  "website": "https://www.berachain.com",
+  "about": "WBERA is BERA in the form of a token, for apps that work only with tokens. Its contract swaps one for the other, one for one."
+}

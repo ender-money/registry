@@ -1,0 +1,7 @@
+{
+  "name": "Avalanche",
+  "symbol": "AVAX",
+  "description": "The currency of Avalanche. It pays the network fees there.",
+  "website": "https://www.avalanche.com",
+  "about": "WAVAX is AVAX in the form of a token, for apps that work only with tokens. Its contract swaps one for the other, one for one."
+}

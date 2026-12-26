@@ -3,5 +3,5 @@
   "name": "Avalanche",
   "decimals": 18,
   "kind": "native",
-  "description": "The currency of Avalanche. It pays the network fees there."
+  "group": "avalanche"
 }

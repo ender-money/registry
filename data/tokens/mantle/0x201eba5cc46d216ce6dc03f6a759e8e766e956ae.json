@@ -1,0 +1,8 @@
+{
+  "symbol": "USDT",
+  "name": "Tether USD",
+  "decimals": 6,
+  "kind": "bridged",
+  "by": "Mantle's bridge",
+  "group": "tether"
+}

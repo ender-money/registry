@@ -1,0 +1,7 @@
+{
+  "symbol": "WIMX",
+  "name": "Wrapped IMX",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "immutable"
+}

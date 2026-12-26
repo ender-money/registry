@@ -1,0 +1,7 @@
+{
+  "name": "Flow",
+  "symbol": "FLOW",
+  "description": "The currency of Flow. It pays the network fees there.",
+  "website": "https://flow.com",
+  "about": "WFLOW is FLOW in the form of a token, for apps that work only with tokens. Its contract swaps one for the other, one for one."
+}

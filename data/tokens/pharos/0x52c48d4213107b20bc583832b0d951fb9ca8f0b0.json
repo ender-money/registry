@@ -1,0 +1,7 @@
+{
+  "symbol": "WPROS",
+  "name": "Wrapped PROS",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "pharos"
+}

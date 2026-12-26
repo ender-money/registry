@@ -1,0 +1,7 @@
+{
+  "symbol": "WSEI",
+  "name": "Wrapped SEI",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "sei"
+}

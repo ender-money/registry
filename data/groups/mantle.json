@@ -1,0 +1,7 @@
+{
+  "name": "Mantle",
+  "symbol": "MNT",
+  "description": "The currency of Mantle. It pays the network fees there.",
+  "website": "https://www.mantle.xyz",
+  "about": "WMNT is MNT in the form of a token, for apps that work only with tokens. Its contract swaps one for the other, one for one."
+}

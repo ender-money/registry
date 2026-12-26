@@ -1,0 +1,7 @@
+{
+  "symbol": "WMON",
+  "name": "Wrapped MON",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "monad"
+}

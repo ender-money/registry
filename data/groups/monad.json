@@ -1,0 +1,7 @@
+{
+  "name": "Monad",
+  "symbol": "MON",
+  "description": "The currency of Monad. It pays the network fees there.",
+  "website": "https://monad.xyz",
+  "about": "WMON is MON in the form of a token, for apps that work only with tokens. Its contract swaps one for the other, one for one."
+}

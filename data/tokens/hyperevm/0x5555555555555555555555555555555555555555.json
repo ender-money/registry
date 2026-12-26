@@ -1,0 +1,7 @@
+{
+  "symbol": "WHYPE",
+  "name": "Wrapped HYPE",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "hyperliquid"
+}

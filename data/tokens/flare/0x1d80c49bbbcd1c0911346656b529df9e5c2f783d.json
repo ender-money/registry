@@ -1,0 +1,7 @@
+{
+  "symbol": "WFLR",
+  "name": "Wrapped FLR",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "flare"
+}

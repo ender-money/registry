@@ -1,0 +1,7 @@
+{
+  "name": "Hyperliquid",
+  "symbol": "HYPE",
+  "description": "The currency of Hyperliquid. It pays the network fees on HyperEVM.",
+  "website": "https://hyperfoundation.org",
+  "about": "WHYPE is HYPE in the form of a token, for apps that work only with tokens. Its contract swaps one for the other, one for one."
+}

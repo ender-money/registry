@@ -1,0 +1,7 @@
+{
+  "name": "Tez",
+  "symbol": "XTZ",
+  "description": "The currency of Tezos. On Etherlink it pays the network fees.",
+  "website": "https://tezos.com",
+  "about": "WXTZ is XTZ in the form of a token, for apps that work only with tokens. Its contract swaps one for the other, one for one."
+}

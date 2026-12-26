@@ -1,0 +1,7 @@
+{
+  "symbol": "WRON",
+  "name": "Wrapped RON",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "ronin"
+}

@@ -3,5 +3,5 @@
   "symbol": "BTC",
   "description": "The first cryptocurrency. It lives on its own network, so on other networks a token stands for it, backed by bitcoin that someone else holds.",
   "website": "https://bitcoin.org",
-  "about": "WBTC is backed by bitcoin that BitGo and BiT Global keep, and BTCB by bitcoin that Binance keeps. RBTC (Rootstock) and cBTC (Citrea) stand for bitcoin that the bridges of those networks lock. All follow bitcoin's price, but each depends on whoever holds the bitcoin."
+  "about": "All follow bitcoin's price, but each depends on whoever holds the bitcoin. BitGo and BiT Global hold it for WBTC, Coinbase for cbBTC, and Binance for BTCB. RBTC and cBTC stand for bitcoin that the bridges of Rootstock and Citrea lock. On most networks, WBTC also came over a bridge."
 }

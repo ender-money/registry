@@ -1,0 +1,7 @@
+{
+  "symbol": "WCRO",
+  "name": "Wrapped CRO",
+  "decimals": 18,
+  "kind": "wrapped",
+  "group": "cronos"
+}
