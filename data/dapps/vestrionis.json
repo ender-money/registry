@@ -1,0 +1,12 @@
+{
+  "name": "Vestrionis",
+  "category": "earn",
+  "description": "Deposit BNB or USDC into fixed-term liquidity vaults and receive soulbound ERC-721 receipts.",
+  "url": "https://vestrionis.io/vault/",
+  "domains": [
+    "vestrionis.io"
+  ],
+  "networks": [
+    "bnb"
+  ]
+}
